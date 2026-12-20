@@ -1,0 +1,27 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { ArrowLeft, CalendarDays, MapPin, Search, Clock3, ShieldCheck } from "lucide-react";
+
+const items=[
+ {id:1,title:"National Student Innovation Meetup",host:"Demo listing · organiser to verify",date:"18 Jan 2027",place:"Kampala, Uganda",kind:"Innovation",status:"Upcoming",image:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85",description:"A proposed gathering for students to share practical ideas, prototypes and learn from one another."},
+ {id:2,title:"Inter-School Debate Forum",host:"Demo listing · organiser to verify",date:"24 Jan 2027",place:"Wakiso, Uganda",kind:"Leadership",status:"Upcoming",image:"https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1000&q=85",description:"A proposed space for school teams to exchange arguments, practise public speaking and meet fellow debaters."},
+ {id:3,title:"Green Schools Challenge",host:"Demo listing · organiser to verify",date:"06 Feb 2027",place:"Mbarara, Uganda",kind:"Environment",status:"Upcoming",image:"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=85",description:"A proposed student challenge focused on practical environmental action in school communities."},
+ {id:4,title:"Club Collaboration Showcase",host:"Demo archive · details to be confirmed",date:"Past-event demo",place:"Uganda",kind:"Community",status:"Past",image:"https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1000&q=85",description:"Illustrative past-event card showing how Club Nexus will archive event highlights, approved photos and outcomes once real event records are supplied."},
+ {id:5,title:"Young Innovators Exhibition",host:"Demo archive · details to be confirmed",date:"Past-event demo",place:"Uganda",kind:"Innovation",status:"Past",image:"https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1000&q=85",description:"Illustrative archive entry. No real event, organiser or attendance claim is being made."}
+];
+
+export default function EventsPage(){
+ const [tab,setTab]=useState("All"); const [query,setQuery]=useState("");
+ const filtered=useMemo(()=>items.filter(x=>(tab==="All"||x.status===tab)&&[x.title,x.host,x.place,x.kind].join(" ").toLowerCase().includes(query.toLowerCase())),[tab,query]);
+ return <main className="min-h-screen bg-[#080a09] px-4 py-8 text-white sm:px-8">
+  <div className="mx-auto max-w-6xl"><Link href="/" className="inline-flex items-center gap-2 text-xs text-zinc-500 hover:text-white"><ArrowLeft size={14}/> Dashboard</Link>
+   <div className="mt-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><div className="text-xs font-semibold uppercase tracking-[.22em] text-emerald-400">Club Nexus calendar</div><h1 className="mt-2 text-4xl font-semibold">Events & experiences</h1><p className="mt-3 max-w-xl text-sm leading-6 text-zinc-500">Discover upcoming inter-school activities and revisit community highlights.</p></div><Link href="/login" className="w-fit rounded-xl bg-emerald-500 px-4 py-3 text-xs font-semibold text-black">Sign in to participate</Link></div>
+   <div className="mt-8 flex flex-wrap items-center gap-2"><div className="flex min-w-[220px] flex-1 items-center gap-2 rounded-xl border border-white/10 bg-white/[.04] px-3 py-3"><Search size={15} className="text-zinc-500"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search events, places or categories" className="w-full bg-transparent text-xs outline-none"/></div>{["All","Upcoming","Past"].map(x=><button key={x} onClick={()=>setTab(x)} className={`rounded-full px-4 py-2.5 text-xs ${tab===x?"bg-emerald-500 text-black":"border border-white/10 text-zinc-400"}`}>{x}</button>)}</div>
+   <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{filtered.map(x=><article key={x.id} className="overflow-hidden rounded-2xl border border-white/10 bg-[#111512]"><div className="relative h-48"><img src={x.image} alt="" className="h-full w-full object-cover"/><span className="absolute left-3 top-3 rounded-full bg-black/75 px-3 py-1.5 text-[10px] font-semibold text-emerald-300">{x.status==="Past"?"PAST EVENT · DEMO":"UPCOMING · DEMO"}</span></div><div className="p-5"><div className="text-[10px] font-semibold uppercase tracking-wider text-emerald-400">{x.kind}</div><h2 className="mt-2 text-lg font-semibold">{x.title}</h2><p className="mt-2 text-xs leading-5 text-zinc-400">{x.description}</p><div className="mt-4 space-y-2 text-xs text-zinc-500"><div className="flex items-center gap-2"><CalendarDays size={14}/>{x.date}</div><div className="flex items-center gap-2"><MapPin size={14}/>{x.place}</div><div className="flex items-center gap-2"><ShieldCheck size={14}/>{x.host}</div></div><Link href="/login" className="mt-5 block rounded-lg border border-white/10 py-2.5 text-center text-xs text-zinc-200 hover:bg-white/5">{x.status==="Past"?"View event archive":"Sign in to register"}</Link></div></article>)}</div>
+   {filtered.length===0&&<p className="mt-8 rounded-xl border border-white/10 p-8 text-center text-sm text-zinc-500">No events match your search.</p>}
+   <p className="mt-8 flex items-center gap-2 text-[10px] leading-5 text-zinc-600"><Clock3 size={13}/> All entries currently marked DEMO are illustrative placeholders. Replace with confirmed events, organiser details and approved photos before public launch.</p>
+  </div>
+ </main>;
+}
