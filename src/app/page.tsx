@@ -60,7 +60,7 @@ export default function Home() {
 
   return (
     <main className="min-h-screen md:flex">
-      <aside className={`${mobileNav ? "mobile-glass-nav fixed inset-y-0 left-0 z-30 flex w-72" : "hidden"} w-64 shrink-0 border-r border-white/10 p-5 md:sticky md:top-0 md:flex md:h-screen md:flex-col`}>
+      <aside className={`${mobileNav ? "mobile-glass-nav fixed inset-y-0 left-0 z-30 flex w-72" : "hidden"} w-64 shrink-0 border-r border-emerald-200/10 bg-gradient-to-b from-[#10251b]/70 via-[#0b120e]/90 to-[#080b0a]/95 p-5 md:sticky md:top-0 md:flex md:h-screen md:flex-col`}>
         <div className="mb-10 flex items-center gap-3">
           <img src="/club-nexus-logo.svg" alt="Club Nexus" className="h-12 w-[68px] object-contain" />
           <div><div className="font-bold tracking-wide">CLUB NEXUS</div><div className="text-xs text-zinc-500">The school club network</div></div>
@@ -81,7 +81,7 @@ export default function Home() {
       {mobileNav && <button aria-label="Close navigation overlay" onClick={() => setMobileNav(false)} className="fixed inset-0 z-20 bg-black/60 md:hidden"/>}
 
       <section className="min-w-0 flex-1">
-        <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#080b0a]/75 px-3 py-3 backdrop-blur-2xl sm:px-4 md:flex-nowrap md:px-9 md:py-4">
+        <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[linear-gradient(110deg,rgba(8,11,10,.94),rgba(16,37,27,.82),rgba(8,11,10,.90))] px-3 py-3 backdrop-blur-2xl sm:px-4 md:flex-nowrap md:px-9 md:py-4">
           <div className="flex items-center gap-2 md:hidden"><button onClick={() => setMobileNav(true)} aria-label="Open menu" className="text-zinc-300"><Menu size={20}/></button><img src="/club-nexus-logo.svg" alt="Club Nexus" className="h-10 w-12 object-contain" /><b>CLUB NEXUS</b></div>
           <label className="order-3 flex w-full min-w-0 items-center gap-3 rounded-xl border border-white/10 bg-white/[.055] px-3 py-3 backdrop-blur-xl sm:order-none sm:flex-1 sm:px-4 md:max-w-xl"><Search size={17} className="shrink-0 text-zinc-500"/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search clubs, schools, events and districts..." className="w-full bg-transparent text-sm text-white outline-none placeholder:text-zinc-600"/></label>
           <div className="flex shrink-0 items-center gap-2"><Link href="/login" className="hidden rounded-lg border border-white/10 px-3 py-2 text-xs text-zinc-300 hover:bg-white/5 sm:inline-flex">Sign in</Link><Link href="/register" className="hidden rounded-lg bg-emerald-500 px-3 py-2 text-xs font-semibold text-black hover:bg-emerald-400 sm:inline-flex">Join Nexus</Link><button aria-label="Notifications" onClick={() => setNotice("Notifications will appear here when you sign in.")} className="text-zinc-400 hover:text-white"><Bell size={19}/></button><div className="grid h-9 w-9 place-items-center rounded-full border border-emerald-400/30 bg-emerald-500/10 text-xs font-bold text-emerald-300">CN</div></div>
@@ -96,7 +96,7 @@ export default function Home() {
 
           {(active === "Overview" || active === "Discover clubs" || active === "My clubs" || active === "Nexus Connect") && <>
             <div className="mb-9 grid gap-4 lg:grid-cols-[1.6fr_1fr]">
-              <div className="glass-panel relative overflow-hidden rounded-3xl border-emerald-300/20 bg-gradient-to-br from-emerald-900/40 via-[#10251c]/70 to-[#111715]/60 p-5 sm:p-7 md:p-9">
+              <div className="glass-panel relative overflow-hidden rounded-3xl border-emerald-300/20 bg-[radial-gradient(ellipse_at_88%_12%,rgba(36,201,135,.22),transparent_38%),linear-gradient(125deg,rgba(8,38,24,.94)_0%,rgba(16,54,36,.86)_48%,rgba(8,17,13,.96)_100%)] p-5 sm:p-7 md:p-9">
                 <div className="absolute -right-10 -top-20 h-64 w-64 rounded-full bg-emerald-400/10 blur-3xl"/>
                 <div className="relative max-w-xl"><span className="rounded-full border border-emerald-300/20 bg-black/20 px-3 py-1 text-xs text-emerald-200">THE NEXUS NETWORK</span><h2 className="mt-5 text-3xl font-semibold leading-tight md:text-4xl">Great ideas grow<br/>when clubs connect.</h2><p className="mt-3 max-w-md text-sm leading-6 text-emerald-50/60">Find collaborators across Uganda, discover events and turn shared ideas into real projects.</p><button onClick={() => setActive("Discover clubs")} className="mt-6 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-black hover:bg-emerald-100">Discover clubs</button></div>
               </div>
@@ -123,7 +123,7 @@ export default function Home() {
             {visibleEvents.length === 0 && <p className="rounded-xl border border-white/10 p-6 text-sm text-zinc-500">No verified upcoming events are currently published on the dashboard. Visit the events directory for sourced listings.</p>}
           </section>}
 
-          {(active === "Projects" || active === "Opportunities" || active === "Organisations" || active === "Settings") && <section className="mt-8 rounded-2xl border border-white/10 bg-[#111512] p-7"><div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400"><Handshake size={21}/></div><h2 className="text-lg font-semibold">{active} workspace</h2><p className="mt-2 max-w-xl text-sm leading-6 text-zinc-500">This section is scaffolded for the next build stage. It will become available when verified accounts, school approvals and database storage are configured.</p><button onClick={() => setNotice(`${active} has been added to the planned build queue.`)} className="mt-5 rounded-lg border border-white/10 px-4 py-2.5 text-xs text-zinc-200 hover:bg-white/5">Add to build queue</button></section>}
+          {(active === "Projects" || active === "Opportunities" || active === "Organisations" || active === "Settings") && <section className="mt-8 rounded-2xl border border-emerald-200/10 bg-[linear-gradient(135deg,rgba(16,37,27,.82),rgba(8,11,10,.94))] p-7"><div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400"><Handshake size={21}/></div><h2 className="text-lg font-semibold">{active} workspace</h2><p className="mt-2 max-w-xl text-sm leading-6 text-zinc-500">This section is scaffolded for the next build stage. It will become available when verified accounts, school approvals and database storage are configured.</p><button onClick={() => setNotice(`${active} has been added to the planned build queue.`)} className="mt-5 rounded-lg border border-white/10 px-4 py-2.5 text-xs text-zinc-200 hover:bg-white/5">Add to build queue</button></section>}
 
           <footer className="mt-12 border-t border-white/10 py-6 text-xs text-zinc-600">Club Nexus · Connecting Clubs. Empowering Communities. Creating Opportunities.</footer>
         </div>
