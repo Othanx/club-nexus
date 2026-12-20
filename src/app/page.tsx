@@ -6,7 +6,7 @@ import {
   Activity, ArrowUpRight, Bell, CalendarDays, Check, ChevronDown, Compass,
   FolderKanban, Handshake, LayoutDashboard, MapPin, Menu, MessageCircle,
   Search, Settings, ShieldCheck, SlidersHorizontal, Users, UsersRound,
-  Building2, GraduationCap, X, MapPinHouse, ShieldCheck
+  Building2, GraduationCap, X
 } from "lucide-react";
 
 type Club = { id: number; name: string; school: string; district: string; category: string; initials: string; accent: string; members: number; description: string };
@@ -30,7 +30,7 @@ const events: EventItem[] = [
 const nav = [
   ["Overview", LayoutDashboard], ["Discover clubs", Compass], ["My clubs", Users],
   ["Organisations", Building2], ["Events", CalendarDays], ["Projects", FolderKanban],
-  ["Opportunities", GraduationCap], ["Nexus Connect", MessageCircle], ["Venues", MapPinHouse], ["Administration", ShieldCheck],
+  ["Opportunities", GraduationCap], ["Nexus Connect", MessageCircle], ["Venues", MapPin], ["Administration", ShieldCheck],
 ] as const;
 
 export default function Home() {
