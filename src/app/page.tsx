@@ -6,7 +6,7 @@ import {
   Activity, ArrowUpRight, Bell, CalendarDays, Check, ChevronDown, Compass,
   FolderKanban, Handshake, LayoutDashboard, MapPin, Menu, MessageCircle,
   Search, Settings, ShieldCheck, SlidersHorizontal, Users, UsersRound,
-  Building2, GraduationCap, X
+  Building2, GraduationCap, X, MapPinHouse, ShieldCheck
 } from "lucide-react";
 
 type Club = { id: number; name: string; school: string; district: string; category: string; initials: string; accent: string; members: number; description: string };
@@ -30,7 +30,7 @@ const events: EventItem[] = [
 const nav = [
   ["Overview", LayoutDashboard], ["Discover clubs", Compass], ["My clubs", Users],
   ["Organisations", Building2], ["Events", CalendarDays], ["Projects", FolderKanban],
-  ["Opportunities", GraduationCap], ["Nexus Connect", MessageCircle],
+  ["Opportunities", GraduationCap], ["Nexus Connect", MessageCircle], ["Venues", MapPinHouse], ["Administration", ShieldCheck],
 ] as const;
 
 export default function Home() {
@@ -73,12 +73,12 @@ export default function Home() {
         </div>
         <div className="mb-3 text-[10px] font-bold uppercase tracking-[.2em] text-zinc-600">Workspace</div>
         <nav className="space-y-1">
-          {nav.map(([label, Icon]) => { const href = label === "Events" ? "/events" : label === "Nexus Connect" ? "/people" : null; const cls = `flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm transition ${active === label ? "bg-emerald-500/15 text-emerald-300" : "text-zinc-400 hover:bg-white/5 hover:text-white"}`; return href ? <Link key={label} href={href} className={cls}><Icon size={17}/>{label}{label === "Nexus Connect" && <span className="ml-auto rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] text-emerald-300">New</span>}</Link> : <button key={label} onClick={() => { setActive(label); setMobileNav(false); }} className={cls}><Icon size={17}/>{label}</button>; })}
+          {nav.map(([label, Icon]) => { const href = label === "Events" ? "/events" : label === "Nexus Connect" ? "/people" : label === "Venues" ? "/venues" : label === "Administration" ? "/admin" : null; const cls = `flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm transition ${active === label ? "bg-emerald-500/15 text-emerald-300" : "text-zinc-400 hover:bg-white/5 hover:text-white"}`; return href ? <Link key={label} href={href} className={cls}><Icon size={17}/>{label}{label === "Nexus Connect" && <span className="ml-auto rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] text-emerald-300">New</span>}</Link> : <button key={label} onClick={() => { setActive(label); setMobileNav(false); }} className={cls}><Icon size={17}/>{label}</button>; })}
         </nav>
         <div className="mt-auto rounded-2xl border border-white/10 bg-white/[.03] p-4">
           <ShieldCheck className="mb-2 text-emerald-400" size={20}/>
           <div className="text-sm font-semibold">Verified community</div>
-          <p className="mt-1 text-xs leading-5 text-zinc-500">School and leadership verification helps make this a trusted network.</p>
+          <p className="mt-1 text-xs leading-5 text-zinc-500">Independent organisations, schools and club leaders are reviewed before receiving verified status.</p>
         </div>
         <button onClick={() => { setActive("Settings"); setNotice("Settings are a preview placeholder until accounts are enabled."); }} className="mt-4 flex items-center gap-3 px-3 py-2 text-sm text-zinc-500"><Settings size={17}/> Settings</button>
       </aside>
@@ -116,7 +116,7 @@ export default function Home() {
             <div className="-mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-4 [scrollbar-width:thin] [scrollbar-color:#245b40_transparent]">
               {visibleClubs.map((club) => <article key={club.id} className="w-[min(82vw,310px)] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/10 bg-[#111512] transition hover:-translate-y-0.5 hover:border-emerald-400/25 sm:w-[300px] xl:w-[calc((100%-2rem)/3)]">
                 <div className={`relative flex h-36 items-end overflow-hidden bg-gradient-to-br ${club.accent} p-5`}><div className="absolute -right-3 -top-8 h-32 w-32 rounded-full border border-white/10 bg-white/[.04]"/><div className="absolute right-10 top-8 h-16 w-16 rounded-2xl border border-white/10 bg-white/[.04] rotate-12"/><div className="relative grid h-12 w-12 place-items-center rounded-xl border border-white/15 bg-black/20 text-lg font-bold">{club.initials}</div><span className="relative ml-auto rounded-full border border-white/15 bg-black/20 px-2 py-1 text-[10px] text-white/80">{club.category}</span></div>
-                <div className="p-5"><h3 className="font-semibold">{club.name}</h3><p className="mt-1 text-xs text-zinc-500">{club.school} · {club.district}</p><p className="mt-3 min-h-10 text-xs leading-5 text-zinc-400">{club.description}</p><div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4"><span className="text-xs text-zinc-500">{club.members} members · sample</span><button onClick={() => toggleConnection(club.id)} className={`rounded-lg px-3 py-2 text-xs font-semibold ${connected.includes(club.id) ? "border border-emerald-400/30 bg-emerald-500/10 text-emerald-300" : "bg-emerald-500 text-black hover:bg-emerald-400"}`}>{connected.includes(club.id) ? "Requested" : "Connect"}</button></div></div>
+                <div className="p-5"><h3 className="font-semibold">{club.name}</h3><p className="mt-1 text-xs text-zinc-500">{club.school} · {club.district}</p><p className="mt-3 min-h-10 text-xs leading-5 text-zinc-400">{club.description}</p><div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4"><span className="text-xs text-zinc-500">Preview listing · unverified</span><button onClick={() => toggleConnection(club.id)} className={`rounded-lg px-3 py-2 text-xs font-semibold ${connected.includes(club.id) ? "border border-emerald-400/30 bg-emerald-500/10 text-emerald-300" : "bg-emerald-500 text-black hover:bg-emerald-400"}`}>{connected.includes(club.id) ? "Requested" : "Connect"}</button></div></div>
               </article>)}
             </div>
             {visibleClubs.length === 0 && <div className="rounded-2xl border border-dashed border-white/15 p-10 text-center text-sm text-zinc-500">No clubs match that search. Try another name or category.</div>}
