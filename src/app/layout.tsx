@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { Manrope } from "next/font/google";
+
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,5 +20,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en" className={manrope.variable}><body>{children}</body></html>;
 }
