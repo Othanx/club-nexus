@@ -21,17 +21,25 @@ export async function middleware(request: NextRequest) {
   const token = request.cookies.get(COOKIE_NAME)?.value;
   const secret = process.env.AUTH_SECRET;
   let authenticated = false;
+  let pendingAccount = false;
 
   if (token && secret && secret.length >= 32) {
     try {
       const { payload } = await jwtVerify(token, new TextEncoder().encode(secret));
       authenticated = Boolean(payload.sub);
+      pendingAccount = payload.status === "PENDING";
     } catch {
       authenticated = false;
     }
   }
 
-  if (authenticated) return NextResponse.next();
+  if (authenticated) {
+    if (pendingAccount && pathname !== "/account" && pathname !== "/api/auth/me" && pathname !== "/api/auth/logout") {
+      if (pathname.startsWith("/api/")) return NextResponse.json({ error: "Your account is awaiting verification." }, { status: 403 });
+      return NextResponse.redirect(new URL("/account", request.url));
+    }
+    return NextResponse.next();
+  }
 
   if (pathname.startsWith("/api/")) {
     return NextResponse.json({ error: "Sign in to access this resource." }, { status: 401 });
