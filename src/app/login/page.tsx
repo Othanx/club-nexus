@@ -21,14 +21,14 @@ export default function LoginPage(){
     }catch(error){setMessage(error instanceof Error?error.message:"Sign-in failed. Please try again.");}
     finally{setBusy(false);}
   }
-  return <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#070b09] px-3 py-5 text-white sm:px-5 sm:py-10">
+  return <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_15%_10%,rgba(8,119,71,.32),transparent_42%),radial-gradient(ellipse_at_90%_80%,rgba(36,201,135,.12),transparent_38%),linear-gradient(135deg,#080b0a_0%,#10251b_52%,#080b0a_100%)] px-3 py-5 text-white sm:px-5 sm:py-10">
     <div className="pointer-events-none absolute -left-32 -top-24 h-[32rem] w-[32rem] rounded-full bg-emerald-500/15 blur-[110px]"/>
     <div className="pointer-events-none absolute -bottom-40 -right-20 h-[30rem] w-[30rem] rounded-full bg-teal-400/10 blur-[110px]"/>
-    <div className="relative grid w-full max-w-6xl overflow-hidden rounded-[30px] border border-white/15 bg-[#101713]/75 shadow-[0_35px_120px_rgba(0,0,0,.65),inset_0_1px_0_rgba(255,255,255,.12)] backdrop-blur-2xl md:min-h-[700px] md:grid-cols-[1.08fr_.92fr]">
+    <div className="relative grid w-full max-w-6xl overflow-hidden rounded-[30px] border border-white/15 bg-[linear-gradient(135deg,rgba(16,37,27,.82),rgba(8,13,10,.88))] shadow-[0_35px_120px_rgba(0,0,0,.65),inset_0_1px_0_rgba(255,255,255,.12)] backdrop-blur-2xl md:min-h-[700px] md:grid-cols-[1.08fr_.92fr]">
       <section className="relative hidden min-h-[700px] overflow-hidden md:flex md:flex-col md:justify-between">
         <img src="https://digitalpromise.org/wp-content/uploads/2025/11/Children-showcasing-their-bootcamp-innovations.jpg" alt="Ugandan students presenting projects at a STEM bootcamp" className="absolute inset-0 h-full w-full object-cover object-center"/>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,15,10,.58)_0%,rgba(4,15,10,.12)_35%,rgba(4,15,10,.9)_100%)]"/>
-        <div className="absolute inset-0 bg-gradient-to-tr from-emerald-950/65 via-transparent to-black/15"/>
+        <div className="absolute inset-0 bg-[linear-gradient(125deg,rgba(8,45,27,.52),transparent_52%,rgba(5,12,9,.18))]"/>
         <div className="absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-emerald-300/20 blur-[90px]"/>
         <div className="relative z-10 flex items-center justify-between p-9">
           <Link href="/" className="flex items-center gap-3 rounded-2xl border border-white/20 bg-black/20 px-4 py-2.5 shadow-xl backdrop-blur-xl">
@@ -38,7 +38,7 @@ export default function LoginPage(){
           <span className="rounded-full border border-white/20 bg-black/20 px-3 py-1.5 text-[10px] uppercase tracking-[.18em] text-white/80 backdrop-blur-xl">Uganda · Connected</span>
         </div>
         <div className="relative z-10 p-9 pb-10">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-200/25 bg-emerald-950/45 px-3 py-2 text-[10px] font-semibold uppercase tracking-[.2em] text-emerald-100 shadow-lg backdrop-blur-xl"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_12px_rgba(110,231,183,.9)]"/> One connected community</div>
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-200/25 bg-[#0b2418]/65 px-3 py-2 text-[10px] font-semibold uppercase tracking-[.2em] text-emerald-100 shadow-lg backdrop-blur-xl"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_12px_rgba(110,231,183,.9)]"/> One connected community</div>
           <h1 className="max-w-xl text-5xl font-semibold leading-[1.08] tracking-[-.04em] text-white">Big things happen when <span className="text-emerald-200">clubs connect.</span></h1>
           <p className="mt-5 max-w-md text-sm leading-7 text-white/75">Discover opportunities, meet school club leaders and build projects with people beyond your school gates.</p>
           <div className="mt-8 flex max-w-md items-center gap-3 rounded-2xl border border-white/20 bg-black/25 p-4 shadow-2xl backdrop-blur-2xl">
