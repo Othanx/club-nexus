@@ -55,7 +55,7 @@ export default function Home() {
     <main className="min-h-screen md:flex">
       <aside className={`${mobileNav ? "fixed inset-y-0 left-0 z-30 flex w-72" : "hidden"} w-64 shrink-0 border-r border-white/10 bg-[#0c0f0d] p-5 md:sticky md:top-0 md:flex md:h-screen md:flex-col`}>
         <div className="mb-10 flex items-center gap-3">
-          <div className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-500 text-black"><UsersRound size={22}/></div>
+          <img src="/club-nexus-logo.svg" alt="Club Nexus" className="h-12 w-[68px] object-contain" />
           <div><div className="font-bold tracking-wide">CLUB NEXUS</div><div className="text-xs text-zinc-500">The school club network</div></div>
           <button className="ml-auto text-zinc-500 md:hidden" onClick={() => setMobileNav(false)} aria-label="Close menu"><X size={18}/></button>
         </div>
@@ -75,7 +75,7 @@ export default function Home() {
 
       <section className="min-w-0 flex-1">
         <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-white/10 bg-[#080a09]/90 px-4 py-4 backdrop-blur-xl md:px-9">
-          <div className="flex items-center gap-2 md:hidden"><button onClick={() => setMobileNav(true)} aria-label="Open menu" className="text-zinc-300"><Menu size={20}/></button><div className="grid h-9 w-9 place-items-center rounded-lg bg-emerald-500 text-black"><UsersRound size={19}/></div><b>CLUB NEXUS</b></div>
+          <div className="flex items-center gap-2 md:hidden"><button onClick={() => setMobileNav(true)} aria-label="Open menu" className="text-zinc-300"><Menu size={20}/></button><img src="/club-nexus-logo.svg" alt="Club Nexus" className="h-10 w-12 object-contain" /><b>CLUB NEXUS</b></div>
           <label className="flex w-full max-w-xl items-center gap-3 rounded-xl border border-white/10 bg-white/[.04] px-4 py-3"><Search size={17} className="shrink-0 text-zinc-500"/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search clubs, schools, events and districts..." className="w-full bg-transparent text-sm text-white outline-none placeholder:text-zinc-600"/></label>
           <div className="flex shrink-0 items-center gap-2"><Link href="/login" className="hidden rounded-lg border border-white/10 px-3 py-2 text-xs text-zinc-300 hover:bg-white/5 sm:inline-flex">Sign in</Link><Link href="/register" className="hidden rounded-lg bg-emerald-500 px-3 py-2 text-xs font-semibold text-black hover:bg-emerald-400 sm:inline-flex">Join Nexus</Link><button aria-label="Notifications" onClick={() => setNotice("Notifications will appear here when you sign in.")} className="text-zinc-400 hover:text-white"><Bell size={19}/></button><div className="grid h-9 w-9 place-items-center rounded-full border border-emerald-400/30 bg-emerald-500/10 text-xs font-bold text-emerald-300">CN</div></div>
         </header>
