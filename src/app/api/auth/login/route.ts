@@ -9,7 +9,7 @@ export const runtime = "nodejs";
 const schema = z.object({ email: z.string().trim().email().max(254), password: z.string().min(1).max(72) });
 
 export async function POST(request: NextRequest) {
-  if (!process.env.DATABASE_URL || !process.env.AUTH_SECRET) {
+  if (!process.env.HERE_POSTGRES_PRISMA_URL || !process.env.AUTH_SECRET) {
     return NextResponse.json({ error: "Sign-in is temporarily unavailable while the platform is being configured." }, { status: 503 });
   }
   const parsed = schema.safeParse(await request.json().catch(() => null));
