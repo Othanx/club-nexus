@@ -2,104 +2,138 @@
 
 import { useMemo, useState } from "react";
 import {
-  Activity, Bell, CalendarDays, Check, ChevronDown, Compass, Home,
-  MapPin, Menu, Music2, Search, Settings, ShieldCheck, SlidersHorizontal,
-  Users, UsersRound, Building2, GraduationCap, X, ArrowUpRight, Ticket,
-  MessageCircle, Handshake, Bookmark
+  Activity, ArrowUpRight, Bell, CalendarDays, Check, ChevronDown, Compass,
+  FolderKanban, Handshake, LayoutDashboard, MapPin, Menu, MessageCircle,
+  Search, Settings, ShieldCheck, SlidersHorizontal, Users, UsersRound,
+  Building2, GraduationCap, X
 } from "lucide-react";
 
-type Club = { id:number; name:string; school:string; district:string; category:string; members:number; image:string; tag:string; description:string };
-type EventItem = { id:number; title:string; host:string; date:string; location:string; type:string; image:string; time:string };
+type Club = { id: number; name: string; school: string; district: string; category: string; initials: string; accent: string; members: number; description: string };
+type EventItem = { id: number; title: string; host: string; date: string; location: string; type: string };
 
-const clubs:Club[] = [
-  {id:1,name:"Nova Science Club",school:"St. Mary's College Kisubi",district:"Wakiso",category:"STEM",members:84,tag:"Minimal",image:"https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=85",description:"Student-led science, discovery and innovation."},
-  {id:2,name:"Echo Debate Society",school:"Ntare School",district:"Mbarara",category:"Leadership",members:65,tag:"House",image:"https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=85",description:"Ideas, public speaking and confident young leaders."},
-  {id:3,name:"Liam Rivers Eco Club",school:"Gulu High School",district:"Gulu",category:"Environment",members:58,tag:"Techno",image:"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=900&q=85",description:"Young people taking action for the environment."},
-  {id:4,name:"The Neon Robotics Lab",school:"Mengo Senior School",district:"Kampala",category:"STEM",members:49,tag:"Techno",image:"https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=85",description:"Robotics, coding and hands-on technology."},
+const clubs: Club[] = [
+  { id: 1, name: "STEM & Innovation Club", school: "St. Mary's College Kisubi", district: "Wakiso", category: "STEM", initials: "SI", accent: "from-emerald-700 via-teal-900 to-slate-950", members: 84, description: "Students exploring science, engineering and practical solutions." },
+  { id: 2, name: "Young Environmentalists", school: "Ntare School", district: "Mbarara", category: "Environment", initials: "YE", accent: "from-lime-800 via-green-950 to-slate-950", members: 62, description: "Taking action on conservation, climate and cleaner communities." },
+  { id: 3, name: "Debate & Public Speaking", school: "Gulu High School", district: "Gulu", category: "Leadership", initials: "DP", accent: "from-cyan-800 via-slate-900 to-slate-950", members: 47, description: "Building confident speakers and thoughtful young leaders." },
+  { id: 4, name: "Young Entrepreneurs", school: "King's College Budo", district: "Wakiso", category: "Business", initials: "YE", accent: "from-amber-800 via-orange-950 to-slate-950", members: 53, description: "Turning student ideas into useful products and ventures." },
+  { id: 5, name: "Robotics & Coding", school: "Mengo Senior School", district: "Kampala", category: "STEM", initials: "RC", accent: "from-violet-800 via-indigo-950 to-slate-950", members: 39, description: "Learning to build with code, electronics and robotics." },
+  { id: 6, name: "Community Action Club", school: "Bishop's Senior School", district: "Mukono", category: "Community", initials: "CA", accent: "from-rose-800 via-red-950 to-slate-950", members: 71, description: "Organising student-led service and community projects." },
 ];
 
-const events:EventItem[] = [
-  {id:1,title:"Midnight Ideas Forum",host:"STEM Network Uganda",date:"18 Jan 2027",location:"Kampala",type:"Innovation",image:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=180&q=80",time:"09:00 AM"},
-  {id:2,title:"Inter-School Debate Night",host:"Uganda Schools Debate",date:"24 Jan 2027",location:"Wakiso",type:"Leadership",image:"https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=180&q=80",time:"02:00 PM"},
-  {id:3,title:"Acoustic Stories & Arts",host:"Creative Schools Network",date:"02 Feb 2027",location:"Entebbe",type:"Arts",image:"https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=180&q=80",time:"10:30 AM"},
-  {id:4,title:"City Lights Green Festival",host:"Green Schools Uganda",date:"06 Feb 2027",location:"Mbarara",type:"Environment",image:"https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=180&q=80",time:"08:30 AM"},
+const events: EventItem[] = [
+  { id: 1, title: "National Student Innovation Meetup", host: "Verified partner event", date: "18 Jan 2027", location: "Kampala, Uganda", type: "Innovation" },
+  { id: 2, title: "Inter-School Debate Forum", host: "School-hosted event", date: "24 Jan 2027", location: "Wakiso, Uganda", type: "Leadership" },
+  { id: 3, title: "Green Schools Challenge", host: "Youth environment network", date: "06 Feb 2027", location: "Mbarara, Uganda", type: "Environment" },
 ];
 
-const categories = [{name:"Minimal",category:"STEM",count:"25 Live Clubs"},{name:"House",category:"Leadership",count:"45 Live Clubs"},{name:"Techno",category:"Environment",count:"60 Live Clubs"}];
-const venues = [
-  {name:"Pulse Room",place:"Kampala",type:"School hub",image:"https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=500&q=80"},
-  {name:"Neon Vault",place:"Wakiso",type:"Innovation space",image:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=500&q=80"},
-  {name:"Echo Chamber",place:"Mbarara",type:"Debate venue",image:"https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=500&q=80"},
-  {name:"Sublevel",place:"Entebbe",type:"Creative hub",image:"https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=500&q=80"},
-  {name:"Block Frequency",place:"Gulu",type:"Club centre",image:"https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=500&q=80"},
-  {name:"Signal Club",place:"Mukono",type:"Partner school",image:"https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=500&q=80"},
-];
+const nav = [
+  ["Overview", LayoutDashboard], ["Discover clubs", Compass], ["My clubs", Users],
+  ["Organisations", Building2], ["Events", CalendarDays], ["Projects", FolderKanban],
+  ["Opportunities", GraduationCap], ["Nexus Connect", MessageCircle],
+] as const;
 
-const nav = [{label:"Overview",Icon:Home},{label:"Discover clubs",Icon:Compass},{label:"My clubs",Icon:Users},{label:"Events",Icon:CalendarDays},{label:"Organisations",Icon:Building2},{label:"Nexus Connect",Icon:MessageCircle}];
+export default function Home() {
+  const [active, setActive] = useState("Overview");
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("All");
+  const [connected, setConnected] = useState<number[]>([]);
+  const [interested, setInterested] = useState<number[]>([]);
+  const [mobileNav, setMobileNav] = useState(false);
+  const [showEventForm, setShowEventForm] = useState(false);
+  const [notice, setNotice] = useState("Preview mode · interactions are currently saved in this browser session only.");
 
-export default function HomePage(){
-  const [active,setActive]=useState("Overview");
-  const [query,setQuery]=useState("");
-  const [category,setCategory]=useState("All");
-  const [connected,setConnected]=useState<number[]>([]);
-  const [interested,setInterested]=useState<number[]>([]);
-  const [mobileNav,setMobileNav]=useState(false);
-  const [notice,setNotice]=useState("Preview mode · sample clubs, people and events are shown.");
-  const [showFilters,setShowFilters]=useState(false);
+  const visibleClubs = useMemo(() => clubs.filter((club) => {
+    const matchesCategory = category === "All" || club.category === category;
+    const text = [club.name, club.school, club.district, club.category].join(" ").toLowerCase();
+    return matchesCategory && text.includes(query.toLowerCase());
+  }), [category, query]);
 
-  const visibleClubs=useMemo(()=>clubs.filter(c=>(category==="All"||c.category===category)&&[c.name,c.school,c.district,c.category].join(" ").toLowerCase().includes(query.toLowerCase())),[category,query]);
-  const visibleEvents=events.filter(e=>[e.title,e.host,e.location,e.type].join(" ").toLowerCase().includes(query.toLowerCase()));
-  const toggleConnection=(id:number)=>{const exists=connected.includes(id);setConnected(old=>exists?old.filter(x=>x!==id):[...old,id]);setNotice(exists?"Connection request withdrawn in this preview.":"Connection request created in this preview. Sign-in and server storage are not enabled yet.");};
-  const toggleInterest=(id:number)=>{const exists=interested.includes(id);setInterested(old=>exists?old.filter(x=>x!==id):[...old,id]);setNotice(exists?"Removed from your interested events.":"Added to your interested events in this preview.");};
+  const visibleEvents = events.filter((event) => [event.title, event.host, event.location, event.type].join(" ").toLowerCase().includes(query.toLowerCase()));
 
-  return <main className="min-h-screen bg-[#e9e9e9] p-0 text-white md:p-4">
-    <div className="relative mx-auto flex min-h-[calc(100vh-2rem)] max-w-[1600px] overflow-hidden rounded-none bg-black shadow-2xl md:rounded-[30px]">
-      <aside className={`${mobileNav?"fixed inset-y-0 left-0 z-40 flex":"hidden"} w-[76px] shrink-0 flex-col items-center bg-black py-5 md:sticky md:top-0 md:flex md:min-h-screen`}>
-        <div className="mb-8 grid h-10 w-10 place-items-center rounded-full border-2 border-white/90 text-white"><MapPin size={22}/></div>
-        <nav className="flex flex-col items-center gap-5">
-          {nav.map(({label,Icon})=><button key={label} title={label} onClick={()=>{setActive(label);setMobileNav(false);}} className={`grid h-9 w-9 place-items-center rounded-xl transition ${active===label?"bg-white/10 text-emerald-400":"text-zinc-500 hover:bg-white/10 hover:text-white"}`}><Icon size={18}/></button>)}
+  function toggleConnection(id: number) {
+    const exists = connected.includes(id);
+    setConnected((current) => exists ? current.filter((item) => item !== id) : [...current, id]);
+    setNotice(exists ? "Connection request withdrawn in this preview." : "Connection request created in this preview. Sign-in and server storage are not connected yet.");
+  }
+
+  function toggleInterest(id: number) {
+    const exists = interested.includes(id);
+    setInterested((current) => exists ? current.filter((item) => item !== id) : [...current, id]);
+    setNotice(exists ? "Removed from your interested events." : "Added to your interested events in this preview.");
+  }
+
+  return (
+    <main className="min-h-screen md:flex">
+      <aside className={`${mobileNav ? "fixed inset-y-0 left-0 z-30 flex w-72" : "hidden"} w-64 shrink-0 border-r border-white/10 bg-[#0c0f0d] p-5 md:sticky md:top-0 md:flex md:h-screen md:flex-col`}>
+        <div className="mb-10 flex items-center gap-3">
+          <div className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-500 text-black"><UsersRound size={22}/></div>
+          <div><div className="font-bold tracking-wide">CLUB NEXUS</div><div className="text-xs text-zinc-500">The school club network</div></div>
+          <button className="ml-auto text-zinc-500 md:hidden" onClick={() => setMobileNav(false)} aria-label="Close menu"><X size={18}/></button>
+        </div>
+        <div className="mb-3 text-[10px] font-bold uppercase tracking-[.2em] text-zinc-600">Workspace</div>
+        <nav className="space-y-1">
+          {nav.map(([label, Icon]) => <button key={label} onClick={() => { setActive(label); setMobileNav(false); }} className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm transition ${active === label ? "bg-emerald-500/15 text-emerald-300" : "text-zinc-400 hover:bg-white/5 hover:text-white"}`}><Icon size={17}/>{label}{label === "Nexus Connect" && <span className="ml-auto rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] text-emerald-300">New</span>}</button>)}
         </nav>
-        <div className="mt-auto flex flex-col gap-3"><button title="Safety and verification" onClick={()=>setNotice("Verified school and leadership checks will be enabled before public launch.")} className="grid h-9 w-9 place-items-center rounded-full bg-white/15 text-zinc-300"><ShieldCheck size={17}/></button><button title="Settings" onClick={()=>setActive("Settings")} className="grid h-9 w-9 place-items-center rounded-xl bg-white/10 text-zinc-300"><Settings size={17}/></button></div>
-        <button onClick={()=>setMobileNav(false)} aria-label="Close navigation" className="mt-3 text-zinc-500 md:hidden"><X size={18}/></button>
+        <div className="mt-auto rounded-2xl border border-white/10 bg-white/[.03] p-4">
+          <ShieldCheck className="mb-2 text-emerald-400" size={20}/>
+          <div className="text-sm font-semibold">Verified community</div>
+          <p className="mt-1 text-xs leading-5 text-zinc-500">School and leadership verification helps make this a trusted network.</p>
+        </div>
+        <button onClick={() => { setActive("Settings"); setNotice("Settings are a preview placeholder until accounts are enabled."); }} className="mt-4 flex items-center gap-3 px-3 py-2 text-sm text-zinc-500"><Settings size={17}/> Settings</button>
       </aside>
 
-      <section className="min-w-0 flex-1 px-4 pb-5 pt-4 sm:px-6 md:px-6 lg:px-8">
-        <header className="mb-6 flex items-center gap-3">
-          <button onClick={()=>setMobileNav(true)} className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/10 text-white md:hidden" aria-label="Open navigation"><Menu size={18}/></button>
-          <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl bg-[#292929] px-4 py-2.5">
-            <Search size={15} className="shrink-0 text-zinc-400"/>
-            <input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search clubs, schools, events..." className="min-w-0 flex-1 bg-transparent text-xs outline-none placeholder:text-zinc-400"/>
-            <div className="hidden items-center gap-2 lg:flex">{["Minimal","House","Techno"].map((tag,i)=><button key={tag} onClick={()=>setCategory(i===0?"STEM":i===1?"Leadership":"Environment")} className="rounded-full bg-[#078f51] px-3 py-1 text-[10px] font-semibold text-white">{tag}</button>)}</div>
-            <button onClick={()=>setShowFilters(v=>!v)} className="ml-1 flex items-center gap-1 text-[10px] text-zinc-300">Filters <SlidersHorizontal size={12}/></button>
-          </div>
-          <div className="hidden shrink-0 items-center gap-3 sm:flex"><button onClick={()=>setNotice("Your saved club and event list is empty in this preview.")} aria-label="Saved items" className="text-zinc-300"><Bookmark size={16}/></button><button onClick={()=>setActive("Settings")} aria-label="Settings" className="text-zinc-300"><Settings size={16}/></button><button onClick={()=>setNotice("You have no new notifications in this preview.")} aria-label="Notifications" className="text-zinc-300"><Bell size={16}/></button><button onClick={()=>setNotice("Profile and sign-in will be enabled in a later build.")} className="flex items-center gap-2 rounded-full bg-[#242424] py-1 pl-2 pr-1"><ChevronDown size={12}/><span className="grid h-7 w-7 place-items-center rounded-full bg-emerald-700 text-[10px] font-bold">CN</span></button></div>
+      {mobileNav && <button aria-label="Close navigation overlay" onClick={() => setMobileNav(false)} className="fixed inset-0 z-20 bg-black/60 md:hidden"/>}
+
+      <section className="min-w-0 flex-1">
+        <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-white/10 bg-[#080a09]/90 px-4 py-4 backdrop-blur-xl md:px-9">
+          <div className="flex items-center gap-2 md:hidden"><button onClick={() => setMobileNav(true)} aria-label="Open menu" className="text-zinc-300"><Menu size={20}/></button><div className="grid h-9 w-9 place-items-center rounded-lg bg-emerald-500 text-black"><UsersRound size={19}/></div><b>CLUB NEXUS</b></div>
+          <label className="flex w-full max-w-xl items-center gap-3 rounded-xl border border-white/10 bg-white/[.04] px-4 py-3"><Search size={17} className="shrink-0 text-zinc-500"/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search clubs, schools, events and districts..." className="w-full bg-transparent text-sm text-white outline-none placeholder:text-zinc-600"/></label>
+          <div className="flex shrink-0 items-center gap-3"><button aria-label="Notifications" onClick={() => setNotice("You have no new notifications in this preview.")} className="text-zinc-400 hover:text-white"><Bell size={19}/></button><div className="grid h-9 w-9 place-items-center rounded-full border border-emerald-400/30 bg-emerald-500/10 text-xs font-bold text-emerald-300">CN</div></div>
         </header>
-        {showFilters&&<div className="mb-4 flex flex-wrap gap-2 rounded-xl bg-[#171717] p-3">{["All","STEM","Leadership","Environment","Business","Community"].map(x=><button key={x} onClick={()=>{setCategory(x);setShowFilters(false);}} className={`rounded-full px-3 py-1.5 text-[10px] ${category===x?"bg-emerald-600 text-white":"bg-white/10 text-zinc-300"}`}>{x}</button>)}</div>}
-        <div className="mb-3 flex items-center justify-between"><div className="text-[11px] text-zinc-500">{active==="Overview"?"DISCOVER YOUR SCHOOL CLUB NETWORK":active.toUpperCase()}</div><div className="hidden text-[10px] text-zinc-500 sm:block">UGANDA · COMMUNITY DISCOVERY</div></div>
-        <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_190px]">
-          <div className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-4">
-            {visibleClubs.slice(0,4).map(club=><article key={club.id} className="group relative h-[190px] overflow-hidden rounded-2xl border border-white/10 bg-[#151515] sm:h-[220px]">
-              <div className="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105" style={{backgroundImage:`linear-gradient(0deg,rgba(0,0,0,.94),rgba(0,0,0,.08) 78%),url("${club.image}")`}}/>
-              <div className="relative flex h-full flex-col p-3"><span className="w-fit rounded-full bg-[#078f51] px-2.5 py-1 text-[9px] font-semibold">{club.tag}</span><div className="mt-auto"><h2 className="line-clamp-2 text-xs font-semibold sm:text-sm">{club.name}</h2><p className="mt-1 truncate text-[9px] text-white/60">{club.school}</p><div className="mt-2 flex items-center justify-between gap-1 text-[9px] text-white/75"><span>{club.members} Club Members</span><button onClick={()=>toggleConnection(club.id)} className="rounded-full bg-white/15 px-2 py-1 hover:bg-emerald-600">{connected.includes(club.id)?"Sent":"Connect"}</button></div></div></div>
-            </article>)}
+
+        <div className="mx-auto max-w-7xl px-4 py-7 md:px-9 md:py-8">
+          <div className="mb-5 rounded-xl border border-amber-400/15 bg-amber-400/[.06] px-4 py-3 text-xs leading-5 text-amber-100/80">{notice}</div>
+          <div className="mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+            <div><div className="mb-2 text-xs font-semibold uppercase tracking-[.22em] text-emerald-400">Your national club network</div><h1 className="text-3xl font-semibold tracking-tight md:text-4xl">{active === "Overview" ? "Discover what’s happening." : active}</h1><p className="mt-2 max-w-xl text-sm text-zinc-500">Meet clubs, connect with student leaders and find opportunities to make things happen across Uganda.</p></div>
+            <button onClick={() => setActive("Discover clubs")} className="flex w-fit items-center gap-2 rounded-xl bg-emerald-500 px-4 py-3 text-sm font-semibold text-black hover:bg-emerald-400">Explore network <ArrowUpRight size={16}/></button>
           </div>
-          <aside className="rounded-2xl bg-[#202020] p-4">
-            <div className="mb-3 flex items-center justify-between"><h2 className="text-xs font-semibold">Friends Activity</h2><Activity size={14} className="text-emerald-400"/></div>
-            <div className="space-y-3">{[["ES","Eva Star","joined a school event"],["AT","Alex Tech","connected with a club"],["TT","Trina Tella","shared a project update"],["FB","Fran Beck","is attending a forum"]].map(([initial,name,action],i)=><div key={name} className="flex items-center gap-2"><div className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[9px] font-bold ${["bg-violet-700","bg-teal-700","bg-rose-700","bg-amber-700"][i]}`}>{initial}</div><div className="min-w-0"><div className="truncate text-[10px] font-medium">{name}</div><div className="truncate text-[9px] text-zinc-500">{action}</div><div className="text-[8px] text-zinc-600">recently · sample activity</div></div></div>)}</div>
-            <button onClick={()=>setActive("Nexus Connect")} className="mt-4 w-full rounded-lg bg-white/10 py-2 text-[9px] text-zinc-200 hover:bg-white/15">View network</button>
-          </aside>
+
+          {(active === "Overview" || active === "Discover clubs" || active === "My clubs" || active === "Nexus Connect") && <>
+            <div className="mb-9 grid gap-4 lg:grid-cols-[1.6fr_1fr]">
+              <div className="relative overflow-hidden rounded-3xl border border-emerald-400/15 bg-gradient-to-br from-[#123b2a] via-[#10251c] to-[#111715] p-7 md:p-9">
+                <div className="absolute -right-10 -top-20 h-64 w-64 rounded-full bg-emerald-400/10 blur-3xl"/>
+                <div className="relative max-w-xl"><span className="rounded-full border border-emerald-300/20 bg-black/20 px-3 py-1 text-xs text-emerald-200">THE NEXUS NETWORK</span><h2 className="mt-5 text-3xl font-semibold leading-tight md:text-4xl">Great ideas grow<br/>when clubs connect.</h2><p className="mt-3 max-w-md text-sm leading-6 text-emerald-50/60">Find collaborators across Uganda, discover events and turn shared ideas into real projects.</p><button onClick={() => setActive("Discover clubs")} className="mt-6 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-black hover:bg-emerald-100">Discover clubs</button></div>
+              </div>
+              <div className="rounded-3xl border border-white/10 bg-[#111512] p-6">
+                <div className="flex items-center justify-between"><div className="text-sm font-semibold">Your network</div><Activity size={17} className="text-emerald-400"/></div>
+                <div className="mt-6 space-y-5">{[["Connect","Discover verified club leaders across Uganda."],["Collaborate","Build projects with clubs at other schools."],["Participate","Find events and opportunities nationwide."]].map(([a,b])=><div key={a} className="flex gap-3"><div className="mt-1 h-2 w-2 rounded-full bg-emerald-400"/><div><div className="text-sm font-medium">{a}</div><div className="mt-1 text-xs leading-5 text-zinc-500">{b}</div></div></div>)}</div>
+              </div>
+            </div>
+
+            <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><div><h2 className="text-xl font-semibold">{active === "My clubs" ? "Your clubs" : active === "Nexus Connect" ? "Find club collaborators" : "Featured clubs"}</h2><p className="mt-1 text-xs text-zinc-500">Sample listings for the interactive preview. School verification is not yet live.</p></div><div className="flex items-center gap-2 text-xs text-zinc-500"><SlidersHorizontal size={14}/>{visibleClubs.length} clubs</div></div>
+            <div className="mb-5 flex flex-wrap gap-2">{["All","STEM","Environment","Leadership","Business","Community"].map((item) => <button key={item} onClick={() => setCategory(item)} className={`rounded-full border px-3 py-2 text-xs transition ${category === item ? "border-emerald-400/40 bg-emerald-500/15 text-emerald-300" : "border-white/10 text-zinc-400 hover:border-white/25"}`}>{item}</button>)}</div>
+            <div className="-mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-4 [scrollbar-width:thin] [scrollbar-color:#245b40_transparent]">
+              {visibleClubs.map((club) => <article key={club.id} className="w-[min(82vw,310px)] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/10 bg-[#111512] transition hover:-translate-y-0.5 hover:border-emerald-400/25 sm:w-[300px] xl:w-[calc((100%-2rem)/3)]">
+                <div className={`relative flex h-36 items-end overflow-hidden bg-gradient-to-br ${club.accent} p-5`}><div className="absolute -right-3 -top-8 h-32 w-32 rounded-full border border-white/10 bg-white/[.04]"/><div className="absolute right-10 top-8 h-16 w-16 rounded-2xl border border-white/10 bg-white/[.04] rotate-12"/><div className="relative grid h-12 w-12 place-items-center rounded-xl border border-white/15 bg-black/20 text-lg font-bold">{club.initials}</div><span className="relative ml-auto rounded-full border border-white/15 bg-black/20 px-2 py-1 text-[10px] text-white/80">{club.category}</span></div>
+                <div className="p-5"><h3 className="font-semibold">{club.name}</h3><p className="mt-1 text-xs text-zinc-500">{club.school} · {club.district}</p><p className="mt-3 min-h-10 text-xs leading-5 text-zinc-400">{club.description}</p><div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4"><span className="text-xs text-zinc-500">{club.members} members · sample</span><button onClick={() => toggleConnection(club.id)} className={`rounded-lg px-3 py-2 text-xs font-semibold ${connected.includes(club.id) ? "border border-emerald-400/30 bg-emerald-500/10 text-emerald-300" : "bg-emerald-500 text-black hover:bg-emerald-400"}`}>{connected.includes(club.id) ? "Requested" : "Connect"}</button></div></div>
+              </article>)}
+            </div>
+            {visibleClubs.length === 0 && <div className="rounded-2xl border border-dashed border-white/15 p-10 text-center text-sm text-zinc-500">No clubs match that search. Try another name or category.</div>}
+          </>}
+
+          {(active === "Overview" || active === "Events") && <section className="mt-10">
+            <div className="mb-4 flex items-end justify-between gap-3"><div><h2 className="text-xl font-semibold">Upcoming events</h2><p className="mt-1 text-xs text-zinc-500">Sample events · dates and organisers require verification before launch.</p></div><button onClick={() => setShowEventForm(true)} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-zinc-300 hover:bg-white/5">Suggest an event +</button></div>
+            <div className="grid gap-3 lg:grid-cols-3">{visibleEvents.map((event) => <article key={event.id} className="rounded-2xl border border-white/10 bg-[#111512] p-5"><div className="mb-4 flex items-center justify-between"><span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[10px] text-emerald-300">{event.type}</span><CalendarDays size={17} className="text-emerald-400"/></div><h3 className="font-semibold">{event.title}</h3><p className="mt-2 text-xs text-zinc-500">{event.host}</p><div className="mt-4 space-y-2 text-xs text-zinc-400"><div className="flex items-center gap-2"><CalendarDays size={14}/>{event.date}</div><div className="flex items-center gap-2"><MapPin size={14}/>{event.location}</div></div><button onClick={() => toggleInterest(event.id)} className={`mt-5 flex w-full items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold ${interested.includes(event.id) ? "border border-emerald-400/30 bg-emerald-500/10 text-emerald-300" : "bg-white/5 text-white hover:bg-white/10"}`}>{interested.includes(event.id) ? <><Check size={14}/> Interested</> : "I'm interested"}</button></article>)}</div>
+            {visibleEvents.length === 0 && <p className="rounded-xl border border-white/10 p-6 text-sm text-zinc-500">No events match your search.</p>}
+          </section>}
+
+          {(active === "Projects" || active === "Opportunities" || active === "Organisations" || active === "Settings") && <section className="mt-8 rounded-2xl border border-white/10 bg-[#111512] p-7"><div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400"><Handshake size={21}/></div><h2 className="text-lg font-semibold">{active} workspace</h2><p className="mt-2 max-w-xl text-sm leading-6 text-zinc-500">This section is scaffolded for the next build stage. It will become available when verified accounts, school approvals and database storage are configured.</p><button onClick={() => setNotice(`${active} has been added to the planned build queue.`)} className="mt-5 rounded-lg border border-white/10 px-4 py-2.5 text-xs text-zinc-200 hover:bg-white/5">Add to build queue</button></section>}
+
+          <footer className="mt-12 border-t border-white/10 py-6 text-xs text-zinc-600">Club Nexus · Connecting Clubs. Empowering Communities. Creating Opportunities.</footer>
         </div>
-
-        <div className="mt-6 grid gap-5 lg:grid-cols-[135px_minmax(0,1fr)_minmax(210px,.82fr)]">
-          <section><h2 className="mb-3 text-xs font-semibold">Events by Genre</h2><div className="space-y-2">{categories.map((item,i)=><button key={item.name} onClick={()=>setCategory(item.category)} className={`block w-full rounded-xl px-3 py-3 text-left transition ${category===item.category?"bg-emerald-600":"bg-[#078b4d] hover:bg-emerald-600"}`}><div className="text-xs font-semibold">{item.name}</div><div className="mt-1 text-[9px] text-white/75">{item.count} · <span className="inline-block h-1 w-1 rounded-full bg-white/80 align-middle"/> {12+i*4} Nearby</div></button>)}</div><button onClick={()=>setCategory("All")} className="mt-2 text-[9px] text-zinc-500 hover:text-white">Clear filters</button></section>
-
-          <section className="min-w-0"><div className="mb-3 flex items-center justify-between"><h2 className="text-xs font-semibold">Events of the month</h2><button onClick={()=>setActive("Events")} className="text-[9px] text-emerald-400">See all <ArrowUpRight size={10} className="inline"/></button></div><div className="space-y-1 rounded-2xl bg-[#202020] p-3">{visibleEvents.map(event=><article key={event.id} className="flex items-center gap-2 rounded-xl px-1 py-2 hover:bg-white/5"><img src={event.image} alt="" className="h-8 w-8 shrink-0 rounded-lg object-cover"/><div className="min-w-0 flex-1"><h3 className="truncate text-[10px] font-medium">{event.title}</h3><p className="mt-0.5 truncate text-[8px] text-zinc-500">{event.time} · {event.type}</p></div><div className="hidden items-center -space-x-1 sm:flex"><span className="grid h-5 w-5 place-items-center rounded-full border border-[#202020] bg-violet-700 text-[7px]">A</span><span className="grid h-5 w-5 place-items-center rounded-full border border-[#202020] bg-teal-700 text-[7px]">M</span><span className="grid h-5 w-5 place-items-center rounded-full border border-[#202020] bg-rose-700 text-[7px]">J</span></div><button onClick={()=>toggleInterest(event.id)} className={`flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-[8px] font-semibold ${interested.includes(event.id)?"bg-white/15 text-emerald-300":"bg-[#078f51] text-white"}`}>{interested.includes(event.id)?<><Check size={10}/> Saved</>:"Join"}</button></article>)}</div>{visibleEvents.length===0&&<p className="rounded-xl bg-[#202020] p-5 text-xs text-zinc-500">No events match your search.</p>}</section>
-
-          <section><div className="mb-3 flex items-center justify-between"><h2 className="text-xs font-semibold">Best Venues</h2><button onClick={()=>setActive("Organisations")} className="text-[9px] text-zinc-500">Explore</button></div><div className="grid grid-cols-3 gap-2">{venues.map(v=><button key={v.name} onClick={()=>setNotice(`${v.name} is a sample community venue. Partner verification is not live yet.`)} className="group relative aspect-square overflow-hidden rounded-xl bg-[#202020] text-left"><img src={v.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-75 transition group-hover:scale-105"/><div className="absolute inset-0 bg-gradient-to-t from-black via-black/15 to-transparent"/><div className="absolute inset-x-2 bottom-2"><div className="truncate text-[9px] font-semibold">{v.name}</div><div className="mt-0.5 truncate text-[8px] text-white/65">{v.place} · {v.type}</div></div></button>)}</div></section>
-        </div>
-
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4"><p className="text-[9px] text-zinc-600">{notice}</p><div className="flex items-center gap-2 text-[9px] text-zinc-600"><ShieldCheck size={12}/> School verification and student safety controls planned before launch</div></div>
       </section>
-    </div>
-  </main>;
+
+      {showEventForm && <div className="fixed inset-0 z-40 grid place-items-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-labelledby="event-dialog-title"><div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#111512] p-6 shadow-2xl"><div className="flex items-center justify-between"><h2 id="event-dialog-title" className="text-lg font-semibold">Suggest an event</h2><button onClick={() => setShowEventForm(false)} aria-label="Close dialog" className="text-zinc-500 hover:text-white"><X size={18}/></button></div><p className="mt-2 text-xs leading-5 text-zinc-500">This preview form does not publish events. Live submissions will require an authenticated organiser and school approval.</p><form className="mt-5 space-y-3" onSubmit={(event) => { event.preventDefault(); setShowEventForm(false); setNotice("Your sample event suggestion was captured in the preview only. Live submission is not enabled."); }}><input required minLength={3} placeholder="Event name" className="w-full rounded-lg border border-white/10 bg-black/20 px-3 py-3 text-sm outline-none focus:border-emerald-400/50"/><input required placeholder="Host school or organisation" className="w-full rounded-lg border border-white/10 bg-black/20 px-3 py-3 text-sm outline-none focus:border-emerald-400/50"/><input required placeholder="Proposed date" className="w-full rounded-lg border border-white/10 bg-black/20 px-3 py-3 text-sm outline-none focus:border-emerald-400/50"/><div className="flex justify-end gap-2 pt-2"><button type="button" onClick={() => setShowEventForm(false)} className="rounded-lg px-4 py-2 text-xs text-zinc-400">Cancel</button><button type="submit" className="rounded-lg bg-emerald-500 px-4 py-2 text-xs font-semibold text-black">Submit suggestion</button></div></form></div></div>}
+    </main>
+  );
 }
