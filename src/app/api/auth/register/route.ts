@@ -19,7 +19,7 @@ const schema = z.object({
 });
 
 export async function POST(request: NextRequest) {
-  if (!process.env.DATABASE_URL || !process.env.AUTH_SECRET) {
+  if (!process.env.HERE_POSTGRES_PRISMA_URL || !process.env.AUTH_SECRET) {
     return NextResponse.json({ error: "Registration is temporarily unavailable while the platform is being configured." }, { status: 503 });
   }
   const parsed = schema.safeParse(await request.json().catch(() => null));
