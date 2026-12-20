@@ -6,7 +6,7 @@ import { ArrowLeft, CalendarDays, MapPin, Search, ExternalLink, ShieldCheck, Clo
 
 type EventItem = {
  id:number; title:string; organiser:string; date:string; place:string; category:string;
- status:"Upcoming"|"Past"|"Ongoing"; image:string; description:string; source:string;
+ status:"Upcoming"|"Past"|"Ongoing"; description:string; source:string;
  sourceLabel:string; eligibility:string; dateSort:string; dateNote?:string;
 };
 
