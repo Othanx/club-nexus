@@ -19,18 +19,50 @@ enum PlatformRole {
   EVENT_ORGANISER
 }
 
-enum AccountStatus {\n  PENDING\n  ACTIVE\n  SUSPENDED\n}
-enum ApprovalStatus {\n  PENDING\n  APPROVED\n  REJECTED\n}
-enum ConnectionStatus {\n  PENDING\n  ACCEPTED\n  DECLINED\n  BLOCKED\n}
-enum VenueRequestStatus {\n  PENDING\n  UNDER_REVIEW\n  APPROVED\n  DECLINED\n  CANCELLED\n}
-enum EventStatus {\n  DRAFT\n  SUBMITTED\n  VERIFIED\n  PUBLISHED\n  CANCELLED\n  COMPLETED\n}
+enum AccountStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ConnectionStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  BLOCKED
+}
+
+enum VenueRequestStatus {
+  PENDING
+  UNDER_REVIEW
+  APPROVED
+  DECLINED
+  CANCELLED
+}
+
+enum EventStatus {
+  DRAFT
+  SUBMITTED
+  VERIFIED
+  PUBLISHED
+  CANCELLED
+  COMPLETED
+}
 
 model User {
   id                    String        @id @default(cuid())
   email                 String        @unique
   displayName           String
-  passwordHash          String?
+  passwordHash          String
   role                  PlatformRole  @default(CLUB_MEMBER)
+  requestedRole         String?
+  schoolName            String?
   status                AccountStatus @default(PENDING)
   emailVerified         DateTime?
   organisationId        String?
@@ -77,36 +109,36 @@ model Membership {
 }
 
 model Organisation {
-  id          String       @id @default(cuid())
-  name        String
-  description String?
-  contactEmail String?
-  website     String?
-  district    String?
-  status      ApprovalStatus @default(PENDING)
-  verifiedAt  DateTime?
-  createdAt   DateTime     @default(now())
-  users       User[]
-  venues      Venue[]
-  events      EventListing[]
+  id            String         @id @default(cuid())
+  name          String
+  description   String?
+  contactEmail  String?
+  website       String?
+  district      String?
+  status        ApprovalStatus @default(PENDING)
+  verifiedAt    DateTime?
+  createdAt     DateTime       @default(now())
+  users         User[]
+  venues        Venue[]
+  events        EventListing[]
   venueRequests VenueRequest[]
 }
 
 model EventListing {
-  id             String      @id @default(cuid())
-  title          String
-  description    String?
-  category       String
-  startAt        DateTime?
-  endAt          DateTime?
-  venueText      String?
-  officialUrl    String
-  imageUrl       String?
-  status         EventStatus @default(SUBMITTED)
-  organiserId    String
-  organiser      Organisation @relation(fields: [organiserId], references: [id])
-  createdAt      DateTime    @default(now())
-  updatedAt      DateTime    @updatedAt
+  id          String      @id @default(cuid())
+  title       String
+  description String?
+  category    String
+  startAt     DateTime?
+  endAt       DateTime?
+  venueText   String?
+  officialUrl String
+  imageUrl    String?
+  status      EventStatus @default(SUBMITTED)
+  organiserId String
+  organiser   Organisation @relation(fields: [organiserId], references: [id])
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
 }
 
 model Venue {
@@ -146,13 +178,13 @@ model VenueRequest {
 }
 
 model Connection {
-  id          String           @id @default(cuid())
-  senderId    String
-  receiverId  String
-  status      ConnectionStatus @default(PENDING)
-  createdAt   DateTime         @default(now())
-  sender      User             @relation("ConnectionSender", fields: [senderId], references: [id])
-  receiver    User             @relation("ConnectionReceiver", fields: [receiverId], references: [id])
+  id         String           @id @default(cuid())
+  senderId   String
+  receiverId String
+  status     ConnectionStatus @default(PENDING)
+  createdAt  DateTime         @default(now())
+  sender     User             @relation("ConnectionSender", fields: [senderId], references: [id])
+  receiver   User             @relation("ConnectionReceiver", fields: [receiverId], references: [id])
   @@unique([senderId, receiverId])
 }
 
