@@ -81,9 +81,9 @@ export default function Home() {
       {mobileNav && <button aria-label="Close navigation overlay" onClick={() => setMobileNav(false)} className="fixed inset-0 z-20 bg-black/60 md:hidden"/>}
 
       <section className="min-w-0 flex-1">
-        <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-white/10 bg-[#080b0a]/75 backdrop-blur-2xl px-4 py-4 backdrop-blur-xl md:px-9">
+        <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#080b0a]/75 px-3 py-3 backdrop-blur-2xl sm:px-4 md:flex-nowrap md:px-9 md:py-4">
           <div className="flex items-center gap-2 md:hidden"><button onClick={() => setMobileNav(true)} aria-label="Open menu" className="text-zinc-300"><Menu size={20}/></button><img src="/club-nexus-logo.svg" alt="Club Nexus" className="h-10 w-12 object-contain" /><b>CLUB NEXUS</b></div>
-          <label className="flex w-full max-w-xl items-center gap-3 rounded-xl border border-white/10 bg-white/[.04] px-4 py-3"><Search size={17} className="shrink-0 text-zinc-500"/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search clubs, schools, events and districts..." className="w-full bg-transparent text-sm text-white outline-none placeholder:text-zinc-600"/></label>
+          <label className="order-3 flex w-full min-w-0 items-center gap-3 rounded-xl border border-white/10 bg-white/[.055] px-3 py-3 backdrop-blur-xl sm:order-none sm:flex-1 sm:px-4 md:max-w-xl"><Search size={17} className="shrink-0 text-zinc-500"/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search clubs, schools, events and districts..." className="w-full bg-transparent text-sm text-white outline-none placeholder:text-zinc-600"/></label>
           <div className="flex shrink-0 items-center gap-2"><Link href="/login" className="hidden rounded-lg border border-white/10 px-3 py-2 text-xs text-zinc-300 hover:bg-white/5 sm:inline-flex">Sign in</Link><Link href="/register" className="hidden rounded-lg bg-emerald-500 px-3 py-2 text-xs font-semibold text-black hover:bg-emerald-400 sm:inline-flex">Join Nexus</Link><button aria-label="Notifications" onClick={() => setNotice("Notifications will appear here when you sign in.")} className="text-zinc-400 hover:text-white"><Bell size={19}/></button><div className="grid h-9 w-9 place-items-center rounded-full border border-emerald-400/30 bg-emerald-500/10 text-xs font-bold text-emerald-300">CN</div></div>
         </header>
 
@@ -96,11 +96,11 @@ export default function Home() {
 
           {(active === "Overview" || active === "Discover clubs" || active === "My clubs" || active === "Nexus Connect") && <>
             <div className="mb-9 grid gap-4 lg:grid-cols-[1.6fr_1fr]">
-              <div className="relative overflow-hidden rounded-3xl border border-emerald-400/15 bg-gradient-to-br from-[#123b2a] via-[#10251c] to-[#111715] p-7 md:p-9">
+              <div className="glass-panel relative overflow-hidden rounded-3xl border-emerald-300/20 bg-gradient-to-br from-emerald-900/40 via-[#10251c]/70 to-[#111715]/60 p-5 sm:p-7 md:p-9">
                 <div className="absolute -right-10 -top-20 h-64 w-64 rounded-full bg-emerald-400/10 blur-3xl"/>
                 <div className="relative max-w-xl"><span className="rounded-full border border-emerald-300/20 bg-black/20 px-3 py-1 text-xs text-emerald-200">THE NEXUS NETWORK</span><h2 className="mt-5 text-3xl font-semibold leading-tight md:text-4xl">Great ideas grow<br/>when clubs connect.</h2><p className="mt-3 max-w-md text-sm leading-6 text-emerald-50/60">Find collaborators across Uganda, discover events and turn shared ideas into real projects.</p><button onClick={() => setActive("Discover clubs")} className="mt-6 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-black hover:bg-emerald-100">Discover clubs</button></div>
               </div>
-              <div className="rounded-3xl border border-white/10 bg-white/[.045] backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,.07)] p-6">
+              <div className="glass-panel rounded-3xl p-5 sm:p-6">
                 <div className="flex items-center justify-between"><div className="text-sm font-semibold">Your network</div><Activity size={17} className="text-emerald-400"/></div>
                 <div className="mt-6 space-y-5">{[["Connect","Discover verified club leaders across Uganda."],["Collaborate","Build projects with clubs at other schools."],["Participate","Find events and opportunities nationwide."]].map(([a,b])=><div key={a} className="flex gap-3"><div className="mt-1 h-2 w-2 rounded-full bg-emerald-400"/><div><div className="text-sm font-medium">{a}</div><div className="mt-1 text-xs leading-5 text-zinc-500">{b}</div></div></div>)}</div>
               </div>
