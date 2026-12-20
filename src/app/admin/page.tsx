@@ -1,0 +1,13 @@
+import Link from "next/link";
+import { ArrowLeft, ShieldCheck, Users, Building2, CalendarDays, ClipboardCheck, ScrollText } from "lucide-react";
+
+const areas=[
+ ["Account & organisation review","Review member and organisation applications; verify evidence before granting privileges.",Users],
+ ["School and club verification","Verify school affiliations, patrons and club leadership before directory publication.",ShieldCheck],
+ ["Events moderation","Review event submissions from independent organisers and retain source links.",CalendarDays],
+ ["Venue oversight","Review venue-owner registrations, listing evidence and request disputes.",Building2],
+ ["Committee governance","Committee appointments require approval from both Founder and Deputy Administrator.",ClipboardCheck],
+ ["Audit trail","Record administrative decisions and sensitive changes for accountability.",ScrollText],
+];
+
+export default function AdminPage(){return <main className="min-h-screen bg-[#080a09] px-4 py-8 text-white sm:px-8"><div className="mx-auto max-w-5xl"><Link href="/" className="inline-flex items-center gap-2 text-xs text-zinc-500 hover:text-white"><ArrowLeft size={14}/> Dashboard</Link><div className="mt-9"><div className="text-xs font-semibold uppercase tracking-[.22em] text-emerald-400">Platform governance</div><h1 className="mt-2 text-4xl font-semibold">Administration framework</h1><p className="mt-3 max-w-2xl text-sm leading-6 text-zinc-400">Club Nexus uses individual administrator accounts and role-based permissions. This page documents the planned control areas; it is not an authenticated admin console yet.</p></div><div className="mt-7 rounded-2xl border border-emerald-400/20 bg-emerald-500/[.06] p-5"><div className="flex items-center gap-2 text-sm font-semibold text-emerald-200"><ShieldCheck size={17}/> Founder / Super Admin</div><p className="mt-2 text-xs leading-5 text-emerald-100/60">The Founder retains final approval over major platform decisions. Committee administrator appointments require joint Founder and Deputy Administrator approval. No public registration form can claim a platform-admin role.</p></div><div className="mt-6 grid gap-4 md:grid-cols-2">{areas.map(([title,desc,Icon]:any)=><article key={title} className="rounded-2xl border border-white/10 bg-white/[.035] p-5"><Icon size={19} className="text-emerald-400"/><h2 className="mt-4 text-sm font-semibold">{title}</h2><p className="mt-2 text-xs leading-5 text-zinc-500">{desc}</p></article>)}</div><p className="mt-7 text-[10px] leading-5 text-zinc-600">Authentication, server-side authorisation, audit writes and approval actions must be completed before this framework is used to administer real accounts.</p></div></main>}
