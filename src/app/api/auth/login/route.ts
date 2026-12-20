@@ -16,7 +16,7 @@ export async function POST(request: NextRequest) {
   if (!parsed.success) return NextResponse.json({ error: "Enter a valid email and password." }, { status: 400 });
   try {
     const user = await prisma.user.findUnique({ where: { email: parsed.data.email.toLowerCase() } });
-    const valid = user ? await compare(parsed.data.password, user.passwordHash) : false;
+    const valid = user?.passwordHash ? await compare(parsed.data.password, user.passwordHash) : false;
     if (!user || !valid) return NextResponse.json({ error: "Email or password is incorrect." }, { status: 401 });
     if (user.status === "SUSPENDED") return NextResponse.json({ error: "This account is suspended. Contact Club Nexus support." }, { status: 403 });
     const token = await createSession(user.id);
