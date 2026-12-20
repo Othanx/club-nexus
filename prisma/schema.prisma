@@ -19,11 +19,11 @@ enum PlatformRole {
   EVENT_ORGANISER
 }
 
-enum AccountStatus { PENDING ACTIVE SUSPENDED }
-enum ApprovalStatus { PENDING APPROVED REJECTED }
-enum ConnectionStatus { PENDING ACCEPTED DECLINED BLOCKED }
-enum VenueRequestStatus { PENDING UNDER_REVIEW APPROVED DECLINED CANCELLED }
-enum EventStatus { DRAFT SUBMITTED VERIFIED PUBLISHED CANCELLED COMPLETED }
+enum AccountStatus {\n  PENDING\n  ACTIVE\n  SUSPENDED\n}
+enum ApprovalStatus {\n  PENDING\n  APPROVED\n  REJECTED\n}
+enum ConnectionStatus {\n  PENDING\n  ACCEPTED\n  DECLINED\n  BLOCKED\n}
+enum VenueRequestStatus {\n  PENDING\n  UNDER_REVIEW\n  APPROVED\n  DECLINED\n  CANCELLED\n}
+enum EventStatus {\n  DRAFT\n  SUBMITTED\n  VERIFIED\n  PUBLISHED\n  CANCELLED\n  COMPLETED\n}
 
 model User {
   id                    String        @id @default(cuid())
