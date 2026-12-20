@@ -59,7 +59,7 @@ model User {
   id                    String        @id @default(cuid())
   email                 String        @unique
   displayName           String
-  passwordHash          String
+  passwordHash          String?
   role                  PlatformRole  @default(CLUB_MEMBER)
   requestedRole         String?
   schoolName            String?
