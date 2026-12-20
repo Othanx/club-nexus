@@ -34,8 +34,8 @@ export default function RegisterPage(){
     }catch(error){setMessage(error instanceof Error?error.message:"Registration failed. Please try again.");}
     finally{setBusy(false);}
   }
-  return <main className="flex min-h-screen items-center justify-center bg-[#080a09] px-4 py-10 text-white">
-    <div className="grid w-full max-w-5xl overflow-hidden rounded-[28px] border border-white/10 bg-[#101511]/90 shadow-2xl backdrop-blur-xl md:grid-cols-[.85fr_1.15fr]">
+  return <main className="flex min-h-screen items-center justify-center bg-[#080b0a] px-4 py-10 text-white">
+    <div className="grid w-full max-w-5xl overflow-hidden rounded-[28px] border border-white/10 glass-panel shadow-2xl backdrop-blur-xl md:grid-cols-[.85fr_1.15fr]">
       <section className="hidden flex-col justify-between bg-[radial-gradient(circle_at_80%_20%,#17623c,transparent_45%),linear-gradient(145deg,#0d281b,#080a09)] p-10 md:flex">
         <Link href="/" className="flex items-center gap-3"><img src="/club-nexus-logo.svg" alt="Club Nexus" className="h-16 w-24 object-contain" /></Link>
         <div><div className="text-xs font-semibold uppercase tracking-[.22em] text-emerald-300">Join the network</div><h1 className="mt-4 text-4xl font-semibold leading-tight">Make connections that move ideas forward.</h1><p className="mt-4 text-sm leading-6 text-emerald-50/60">A trusted space for school clubs, students and organisations to discover, collaborate and create opportunities.</p></div>
@@ -45,7 +45,7 @@ export default function RegisterPage(){
         <Link href="/" className="mb-7 inline-flex items-center gap-2 text-xs text-zinc-400 hover:text-white"><ArrowLeft size={14}/> Back</Link>
         <div className="mb-7 md:hidden"><img src="/club-nexus-logo.svg" alt="Club Nexus" className="h-14 w-20 object-contain" /></div>
         <div className="text-xs font-semibold uppercase tracking-[.2em] text-emerald-400">Get started</div><h2 className="mt-2 text-3xl font-semibold">Create your account</h2><p className="mt-2 text-sm text-zinc-500">Choose the account that best describes you.</p>
-        <div className="mt-6 grid grid-cols-2 gap-2 rounded-xl border border-white/10 bg-black/20 p-1">
+        <div className="mt-6 grid grid-cols-2 gap-2 rounded-xl border border-white/10 bg-white/[.035] backdrop-blur-xl p-1">
           <button type="button" onClick={()=>setAccountType("individual")} className={`rounded-lg px-3 py-3 text-xs font-semibold ${accountType==="individual"?"bg-emerald-500 text-black":"text-zinc-400"}`}>Individual member</button>
           <button type="button" onClick={()=>setAccountType("organisation")} className={`rounded-lg px-3 py-3 text-xs font-semibold ${accountType==="organisation"?"bg-emerald-500 text-black":"text-zinc-400"}`}>Organisation</button>
         </div>
