@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
     const valid = user?.passwordHash ? await compare(parsed.data.password, user.passwordHash) : false;
     if (!user || !valid) return NextResponse.json({ error: "Email or password is incorrect." }, { status: 401 });
     if (user.status === "SUSPENDED") return NextResponse.json({ error: "This account is suspended. Contact Club Nexus support." }, { status: 403 });
-    const token = await createSession(user.id);
+    const token = await createSession(user.id, user.status);
     await setSessionCookie(token);
     return NextResponse.json({
       message: user.status === "PENDING" ? "Signed in. Your account is awaiting verification." : "Signed in successfully.",
