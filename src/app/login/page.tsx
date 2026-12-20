@@ -41,11 +41,7 @@ export default function LoginPage(){
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-200/25 bg-[#0b2418]/65 px-3 py-2 text-[10px] font-semibold uppercase tracking-[.2em] text-emerald-100 shadow-lg backdrop-blur-xl"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_12px_rgba(110,231,183,.9)]"/> One connected community</div>
           <h1 className="max-w-xl text-5xl font-semibold leading-[1.08] tracking-[-.04em] text-white">Big things happen when <span className="text-emerald-200">clubs connect.</span></h1>
           <p className="mt-5 max-w-md text-sm leading-7 text-white/75">Discover opportunities, meet school club leaders and build projects with people beyond your school gates.</p>
-          <div className="mt-8 flex max-w-md items-center gap-3 rounded-2xl border border-white/20 bg-black/25 p-4 shadow-2xl backdrop-blur-2xl">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-200/25 bg-emerald-300/15 text-emerald-100"><span className="text-lg">✳</span></div>
-            <div><p className="text-xs font-semibold text-white">A network built around people</p><p className="mt-1 text-[11px] leading-5 text-white/60">Clubs · Schools · Organisations · Opportunities</p></div>
-          </div>
-          <p className="mt-5 text-[9px] text-white/45">Photo: Digital Promise · STEM bootcamp archive</p>
+
         </div>
       </section>
       <section className="relative flex flex-col justify-center p-5 sm:p-9 md:p-12 lg:p-14">
