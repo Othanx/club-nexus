@@ -73,7 +73,7 @@ export default function Home() {
         </div>
         <div className="mb-3 text-[10px] font-bold uppercase tracking-[.2em] text-zinc-600">Workspace</div>
         <nav className="space-y-1">
-          {nav.map(([label, Icon]) => <button key={label} onClick={() => { setActive(label); setMobileNav(false); }} className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm transition ${active === label ? "bg-emerald-500/15 text-emerald-300" : "text-zinc-400 hover:bg-white/5 hover:text-white"}`}><Icon size={17}/>{label}{label === "Nexus Connect" && <span className="ml-auto rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] text-emerald-300">New</span>}</button>)}
+          {nav.map(([label, Icon]) => { const href = label === "Events" ? "/events" : label === "Nexus Connect" ? "/people" : null; const cls = `flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm transition ${active === label ? "bg-emerald-500/15 text-emerald-300" : "text-zinc-400 hover:bg-white/5 hover:text-white"}`; return href ? <Link key={label} href={href} className={cls}><Icon size={17}/>{label}{label === "Nexus Connect" && <span className="ml-auto rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] text-emerald-300">New</span>}</Link> : <button key={label} onClick={() => { setActive(label); setMobileNav(false); }} className={cls}><Icon size={17}/>{label}</button>; })}
         </nav>
         <div className="mt-auto rounded-2xl border border-white/10 bg-white/[.03] p-4">
           <ShieldCheck className="mb-2 text-emerald-400" size={20}/>
