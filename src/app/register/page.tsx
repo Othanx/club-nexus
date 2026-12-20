@@ -2,35 +2,72 @@
 
 import Link from "next/link";
 import { FormEvent, useState } from "react";
-import { ArrowLeft, ArrowRight, UsersRound } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 export default function RegisterPage(){
-  const [role,setRole]=useState("CLUB_MEMBER");
+  const router=useRouter();
+  const [accountType,setAccountType]=useState<"individual"|"organisation">("individual");
   const [message,setMessage]=useState("");
-  function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();setMessage("Registration is designed but not live yet. Connect an authentication provider and school-verification workflow before collecting student accounts.");}
+  const [busy,setBusy]=useState(false);
+  async function submit(e:FormEvent<HTMLFormElement>){
+    e.preventDefault();setBusy(true);setMessage("");
+    const form=new FormData(e.currentTarget);
+    const payload={
+      accountType,
+      displayName:form.get("displayName"),
+      email:form.get("email"),
+      password:form.get("password"),
+      schoolName:form.get("schoolName"),
+      requestedRole:form.get("requestedRole"),
+      organisationName:form.get("organisationName"),
+      organisationWebsite:form.get("organisationWebsite"),
+      organisationDistrict:form.get("organisationDistrict"),
+      organisationDescription:form.get("organisationDescription"),
+    };
+    try{
+      const response=await fetch("/api/auth/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+      const result=await response.json();
+      if(!response.ok) throw new Error(result.error||"Registration failed.");
+      setMessage(result.message+" You can now sign in.");
+      setTimeout(()=>router.push("/login"),900);
+    }catch(error){setMessage(error instanceof Error?error.message:"Registration failed. Please try again.");}
+    finally{setBusy(false);}
+  }
   return <main className="flex min-h-screen items-center justify-center bg-[#080a09] px-4 py-10 text-white">
-    <div className="grid w-full max-w-5xl overflow-hidden rounded-[28px] border border-white/10 bg-[#101511] shadow-2xl md:grid-cols-[.85fr_1.15fr]">
+    <div className="grid w-full max-w-5xl overflow-hidden rounded-[28px] border border-white/10 bg-[#101511]/90 shadow-2xl backdrop-blur-xl md:grid-cols-[.85fr_1.15fr]">
       <section className="hidden flex-col justify-between bg-[radial-gradient(circle_at_80%_20%,#17623c,transparent_45%),linear-gradient(145deg,#0d281b,#080a09)] p-10 md:flex">
-        <Link href="/" className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-xl bg-emerald-400 text-black"><UsersRound size={23}/></span><b className="tracking-[.16em]">CLUB NEXUS</b></Link>
-        <div><div className="text-xs font-semibold uppercase tracking-[.22em] text-emerald-300">Join the network</div><h1 className="mt-4 text-4xl font-semibold leading-tight">Make connections that move ideas forward.</h1><p className="mt-4 text-sm leading-6 text-emerald-50/60">A trusted space for school clubs to discover, collaborate and create opportunities.</p></div>
+        <Link href="/" className="flex items-center gap-3"><span className="text-2xl font-semibold tracking-[.22em]">CN</span><b className="tracking-[.16em]">CLUB NEXUS</b></Link>
+        <div><div className="text-xs font-semibold uppercase tracking-[.22em] text-emerald-300">Join the network</div><h1 className="mt-4 text-4xl font-semibold leading-tight">Make connections that move ideas forward.</h1><p className="mt-4 text-sm leading-6 text-emerald-50/60">A trusted space for school clubs, students and organisations to discover, collaborate and create opportunities.</p></div>
         <p className="text-xs text-white/35">Uganda first · Built for school communities</p>
       </section>
       <section className="p-7 sm:p-10 md:p-12">
         <Link href="/" className="mb-7 inline-flex items-center gap-2 text-xs text-zinc-400 hover:text-white"><ArrowLeft size={14}/> Back</Link>
-        <div className="mb-7 md:hidden"><div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-400 text-black"><UsersRound size={21}/></span><b className="tracking-[.15em]">CLUB NEXUS</b></div></div>
-        <div className="text-xs font-semibold uppercase tracking-[.2em] text-emerald-400">Get started</div><h2 className="mt-2 text-3xl font-semibold">Create your account</h2><p className="mt-2 text-sm text-zinc-500">Use your own account. Never share login details.</p>
-        <form onSubmit={submit} className="mt-7 grid gap-4 sm:grid-cols-2">
-          <label className="text-xs text-zinc-300 sm:col-span-2">Full name<input required minLength={2} maxLength={80} autoComplete="name" placeholder="Your name" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none focus:border-emerald-400/50"/></label>
-          <label className="text-xs text-zinc-300 sm:col-span-2">Email address<input required type="email" autoComplete="email" placeholder="you@school.org" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none focus:border-emerald-400/50"/></label>
-          <label className="text-xs text-zinc-300">School / organisation<input required maxLength={120} placeholder="Your school" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none focus:border-emerald-400/50"/></label>
-          <label className="text-xs text-zinc-300">Your role<select value={role} onChange={e=>setRole(e.target.value)} className="mt-2 w-full rounded-xl border border-white/10 bg-[#151a16] px-4 py-3 text-sm outline-none"><option value="CLUB_MEMBER">Club member</option><option value="CLUB_PRESIDENT">Club president</option><option value="CLUB_PATRON">Club patron / teacher</option><option value="ORGANISATION_ADMIN">Organisation representative</option></select></label>
-          <label className="text-xs text-zinc-300 sm:col-span-2">Create password<input required type="password" minLength={8} autoComplete="new-password" placeholder="At least 8 characters" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none focus:border-emerald-400/50"/></label>
-          <label className="flex items-start gap-2 text-[11px] leading-5 text-zinc-500 sm:col-span-2"><input type="checkbox" required className="mt-1 accent-emerald-500"/> I agree to follow the community guidelines and understand that school affiliation and role claims must be verified.</label>
-          <button className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-3.5 text-sm font-semibold text-black hover:bg-emerald-400 sm:col-span-2">Create account <ArrowRight size={16}/></button>
+        <div className="mb-7 md:hidden"><b className="tracking-[.18em]">CN · CLUB NEXUS</b></div>
+        <div className="text-xs font-semibold uppercase tracking-[.2em] text-emerald-400">Get started</div><h2 className="mt-2 text-3xl font-semibold">Create your account</h2><p className="mt-2 text-sm text-zinc-500">Choose the account that best describes you.</p>
+        <div className="mt-6 grid grid-cols-2 gap-2 rounded-xl border border-white/10 bg-black/20 p-1">
+          <button type="button" onClick={()=>setAccountType("individual")} className={`rounded-lg px-3 py-3 text-xs font-semibold ${accountType==="individual"?"bg-emerald-500 text-black":"text-zinc-400"}`}>Individual member</button>
+          <button type="button" onClick={()=>setAccountType("organisation")} className={`rounded-lg px-3 py-3 text-xs font-semibold ${accountType==="organisation"?"bg-emerald-500 text-black":"text-zinc-400"}`}>Organisation</button>
+        </div>
+        <form onSubmit={submit} className="mt-6 grid gap-4 sm:grid-cols-2">
+          <label className="text-xs text-zinc-300 sm:col-span-2">{accountType==="organisation"?"Representative's full name":"Full name"}<input name="displayName" required minLength={2} maxLength={80} autoComplete="name" placeholder="Your name" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none focus:border-emerald-400/50"/></label>
+          <label className="text-xs text-zinc-300 sm:col-span-2">Email address<input name="email" required type="email" autoComplete="email" placeholder="you@example.com" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none focus:border-emerald-400/50"/></label>
+          {accountType==="individual"?<>
+            <label className="text-xs text-zinc-300">School<input name="schoolName" required maxLength={120} placeholder="Your school" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none focus:border-emerald-400/50"/></label>
+            <label className="text-xs text-zinc-300">Requested role<select name="requestedRole" className="mt-2 w-full rounded-xl border border-white/10 bg-[#151a16] px-4 py-3 text-sm outline-none"><option value="CLUB_MEMBER">Club member</option><option value="CLUB_PRESIDENT">Club president (verification required)</option><option value="CLUB_PATRON">Club patron / teacher (verification required)</option></select></label>
+          </>:<>
+            <label className="text-xs text-zinc-300 sm:col-span-2">Organisation name<input name="organisationName" required minLength={2} maxLength={160} placeholder="Registered organisation name" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none focus:border-emerald-400/50"/></label>
+            <label className="text-xs text-zinc-300">Website (optional)<input name="organisationWebsite" type="url" placeholder="https://example.org" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none focus:border-emerald-400/50"/></label>
+            <label className="text-xs text-zinc-300">District (optional)<input name="organisationDistrict" maxLength={100} placeholder="District" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none focus:border-emerald-400/50"/></label>
+            <label className="text-xs text-zinc-300 sm:col-span-2">What does your organisation do? (optional)<textarea name="organisationDescription" rows={3} maxLength={1000} placeholder="Briefly describe your organisation and its work." className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none focus:border-emerald-400/50"/></label>
+          </>}
+          <label className="text-xs text-zinc-300 sm:col-span-2">Password (at least 10 characters)<input name="password" required type="password" minLength={10} maxLength={72} autoComplete="new-password" placeholder="Create a strong password" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none focus:border-emerald-400/50"/></label>
+          <label className="flex items-start gap-2 text-[11px] leading-5 text-zinc-500 sm:col-span-2"><input type="checkbox" required className="mt-1 accent-emerald-500"/> I agree to follow the community guidelines and understand that account privileges and submitted organisation details must be verified.</label>
+          <button disabled={busy} className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-3.5 text-sm font-semibold text-black hover:bg-emerald-400 disabled:opacity-50 sm:col-span-2">{busy?"Submitting…":"Create account"} <ArrowRight size={16}/></button>
         </form>
-        {message&&<p role="status" className="mt-4 rounded-xl border border-amber-400/20 bg-amber-400/10 p-3 text-xs leading-5 text-amber-100">{message}</p>}
+        {message&&<p role="status" className="mt-4 rounded-xl border border-white/10 bg-white/[.04] p-3 text-xs leading-5 text-zinc-300">{message}</p>}
         <p className="mt-7 text-center text-sm text-zinc-500">Already registered? <Link href="/login" className="font-semibold text-emerald-400">Sign in</Link></p>
-        <p className="mt-6 text-[10px] leading-5 text-zinc-600">For student safety, public profiles will show only approved school and club information. Adult organisers must use verified organisation accounts and approved contact channels.</p>
+        <p className="mt-6 text-[10px] leading-5 text-zinc-600">New accounts begin pending review. Student accounts are limited to appropriate school-community use. Organisation accounts must be verified before submitting public events or venue listings.</p>
       </section>
     </div>
   </main>;
