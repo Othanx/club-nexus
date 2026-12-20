@@ -10,10 +10,17 @@ import {
 } from "lucide-react";
 
 type Club = { id: number; name: string; school: string; district: string; category: string; initials: string; accent: string; description: string };
-type EventItem = { id: number; title: string; host: string; date: string; location: string; type: string };
+type EventItem = { id: number; title: string; host: string; date: string; location: string; type: string; source: string; sourceLabel: string; image?: string; imageAlt?: string; imageCredit?: string };
 
 const clubs: Club[] = [];
-const events: EventItem[] = [];
+const events: EventItem[] = [
+ {id:1,title:"STEIM Ignite – Eastern Cohort",host:"STEIM Academy Uganda",date:"5–9 Jan 2027",location:"Busoga College Mwiri, Eastern Region",type:"STEM",source:"https://steimacademyug.com/",sourceLabel:"Official STEIM details"},
+ {id:2,title:"8th Elite Secondary School Sports Championship",host:"USSSA · MoES · ASSHU",date:"3–6 Feb 2027",location:"Janan Secondary School, Bombo Campus",type:"School sports",source:"https://usssaonline.com/usssa-announces-8th-elite-secondary-school-championship-for-february-2027/",sourceLabel:"USSSA announcement",image:"https://usssaonline.com/wp-content/uploads/2026/10/image-2-683x1024.png",imageAlt:"Photo published with the USSSA 2027 championship host announcement",imageCredit:"Photo: USSSA"},
+ {id:3,title:"Robotics for Good Youth Challenge Uganda",host:"International Telecommunication Union (ITU) · Ministry of ICT",date:"2 Apr 2027",location:"National ICT Innovation Hub, Kampala",type:"Robotics",source:"https://aiforgood.itu.int/event/robotics-for-good-youth-challenge-uganda-2027/",sourceLabel:"ITU event and applications"},
+ {id:4,title:"World Scholar's Cup – Kampala Round",host:"World Scholar's Cup",date:"1–4 Apr 2027",location:"Acorns International School, Kampala",type:"Academic",source:"https://scholarscup.org/calendar/2027-kampala/",sourceLabel:"Official event calendar"},
+ {id:5,title:"Uganda National Science Olympiad – 10th Anniversary Edition",host:"Science Olympiad Foundation Uganda",date:"2027 season · tournament date TBA",location:"Uganda · regional qualifiers and national tournament",type:"Science",source:"https://sofuganda.org/programmes/uganda-national-science-olympiad/",sourceLabel:"SOFU registration and programme",image:"https://sofuganda.org/wp-content/themes/sofu-foundation/assets/images/editorial/pathway-regional.webp",imageAlt:"Ugandan students participating in a Science Olympiad regional qualifier",imageCredit:"Photo: Science Olympiad Foundation Uganda"},
+ {id:6,title:"TIPAC Festival 2027",host:"Theatre Initiative for The Pearl of Africa Children",date:"23–25 Apr 2027",location:"Uganda National Cultural Centre, Kampala",type:"Arts & culture",source:"https://www.tipac.co.ug/apply",sourceLabel:"Official festival application"}
+];
 
 const nav = [
   ["Overview", LayoutDashboard], ["Discover clubs", Compass], ["My clubs", Users],
@@ -48,7 +55,7 @@ export default function Home() {
   function toggleInterest(id: number) {
     const exists = interested.includes(id);
     setInterested((current) => exists ? current.filter((item) => item !== id) : [...current, id]);
-    setNotice(exists ? "Event removed from your interests." : "Event saved to your interests.");
+    setNotice(exists ? "Event removed from this browser preview." : "Event saved in this browser preview only. Sign in and connect the database to sync your interests.");
   }
 
   return (
@@ -112,7 +119,7 @@ export default function Home() {
 
           {(active === "Overview" || active === "Events") && <section className="mt-10">
             <div className="mb-4 flex items-end justify-between gap-3"><div><h2 className="text-xl font-semibold">Upcoming events</h2><p className="mt-1 text-xs text-zinc-500">Events listed here are independently organised. See the organiser's source before registering.</p></div><button onClick={() => setShowEventForm(true)} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-zinc-300 hover:bg-white/5">Suggest an event +</button></div>
-            <div className="grid gap-3 lg:grid-cols-3">{visibleEvents.map((event) => <article key={event.id} className="rounded-2xl border border-white/10 bg-[#111512] p-5"><div className="mb-4 flex items-center justify-between"><span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[10px] text-emerald-300">{event.type}</span><CalendarDays size={17} className="text-emerald-400"/></div><h3 className="font-semibold">{event.title}</h3><p className="mt-2 text-xs text-zinc-500">{event.host}</p><div className="mt-4 space-y-2 text-xs text-zinc-400"><div className="flex items-center gap-2"><CalendarDays size={14}/>{event.date}</div><div className="flex items-center gap-2"><MapPin size={14}/>{event.location}</div></div><button onClick={() => toggleInterest(event.id)} className={`mt-5 flex w-full items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold ${interested.includes(event.id) ? "border border-emerald-400/30 bg-emerald-500/10 text-emerald-300" : "bg-white/5 text-white hover:bg-white/10"}`}>{interested.includes(event.id) ? <><Check size={14}/> Interested</> : "I'm interested"}</button></article>)}</div>
+            <div className="grid gap-3 lg:grid-cols-3">{visibleEvents.map((event) => <article key={event.id} className="rounded-2xl border border-white/10 bg-[#111512] p-5">{event.image && <div className="mb-4 h-36 overflow-hidden rounded-xl bg-white/5"><img src={event.image} alt={event.imageAlt||event.title} loading="lazy" className="h-full w-full object-cover"/></div>}<div className="mb-4 flex items-center justify-between"><span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[10px] text-emerald-300">{event.type}</span><CalendarDays size={17} className="text-emerald-400"/></div><h3 className="font-semibold">{event.title}</h3><p className="mt-2 text-xs text-zinc-500">{event.host}</p><div className="mt-4 space-y-2 text-xs text-zinc-400"><div className="flex items-center gap-2"><CalendarDays size={14}/>{event.date}</div><div className="flex items-center gap-2"><MapPin size={14}/>{event.location}</div></div>{event.imageCredit&&<p className="mt-2 text-[9px] text-zinc-600">{event.imageCredit}</p>}<a href={event.source} target="_blank" rel="noreferrer" className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg border border-emerald-500/30 px-3 py-2.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/10">View organiser details <ArrowUpRight size={14}/></a><button onClick={() => toggleInterest(event.id)} className={`mt-2 flex w-full items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold ${interested.includes(event.id) ? "border border-emerald-400/30 bg-emerald-500/10 text-emerald-300" : "bg-white/5 text-white hover:bg-white/10"}`}>{interested.includes(event.id) ? <><Check size={14}/> Saved in preview</> : "Save for later"}</button></article>)}</div>
             {visibleEvents.length === 0 && <p className="rounded-xl border border-white/10 p-6 text-sm text-zinc-500">No verified upcoming events are currently published on the dashboard. Visit the events directory for sourced listings.</p>}
           </section>}
 
