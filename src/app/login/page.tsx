@@ -21,10 +21,10 @@ export default function LoginPage(){
     }catch(error){setMessage(error instanceof Error?error.message:"Sign-in failed. Please try again.");}
     finally{setBusy(false);}
   }
-  return <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_15%_10%,rgba(8,119,71,.32),transparent_42%),radial-gradient(ellipse_at_90%_80%,rgba(36,201,135,.12),transparent_38%),linear-gradient(135deg,#080b0a_0%,#10251b_52%,#080b0a_100%)] px-3 py-5 text-white sm:px-5 sm:py-10">
+  return <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_12%_5%,rgba(8,119,71,.42),transparent_42%),radial-gradient(ellipse_at_88%_78%,rgba(36,201,135,.17),transparent_40%),linear-gradient(132deg,#070a08_0%,#0b130e_36%,#10251b_72%,#080b0a_100%)] px-3 py-5 text-white sm:px-5 sm:py-10">
     <div className="pointer-events-none absolute -left-32 -top-24 h-[32rem] w-[32rem] rounded-full bg-emerald-500/15 blur-[110px]"/>
     <div className="pointer-events-none absolute -bottom-40 -right-20 h-[30rem] w-[30rem] rounded-full bg-teal-400/10 blur-[110px]"/>
-    <div className="relative grid w-full max-w-6xl overflow-hidden rounded-[30px] border border-white/15 bg-[linear-gradient(135deg,rgba(16,37,27,.82),rgba(8,13,10,.88))] shadow-[0_35px_120px_rgba(0,0,0,.65),inset_0_1px_0_rgba(255,255,255,.12)] backdrop-blur-2xl md:min-h-[700px] md:grid-cols-[1.08fr_.92fr]">
+    <div className="relative grid w-full max-w-6xl overflow-hidden rounded-[30px] border border-white/15 bg-[radial-gradient(ellipse_at_8%_0%,rgba(36,201,135,.14),transparent_52%),linear-gradient(145deg,rgba(16,37,27,.88),rgba(8,13,10,.93))] shadow-[0_35px_120px_rgba(0,0,0,.65),inset_0_1px_0_rgba(255,255,255,.12)] backdrop-blur-2xl md:min-h-[700px] md:grid-cols-[1.08fr_.92fr]">
       <section className="relative hidden min-h-[700px] overflow-hidden md:flex md:flex-col md:justify-between">
         <img src="https://digitalpromise.org/wp-content/uploads/2025/11/Children-showcasing-their-bootcamp-innovations.jpg" alt="Ugandan students presenting projects at a STEM bootcamp" className="absolute inset-0 h-full w-full object-cover object-center"/>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,15,10,.58)_0%,rgba(4,15,10,.12)_35%,rgba(4,15,10,.9)_100%)]"/>
