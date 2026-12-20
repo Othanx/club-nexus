@@ -9,23 +9,11 @@ import {
   Building2, GraduationCap, X
 } from "lucide-react";
 
-type Club = { id: number; name: string; school: string; district: string; category: string; initials: string; accent: string; members: number; description: string };
+type Club = { id: number; name: string; school: string; district: string; category: string; initials: string; accent: string; description: string };
 type EventItem = { id: number; title: string; host: string; date: string; location: string; type: string };
 
-const clubs: Club[] = [
-  { id: 1, name: "STEM & Innovation Club", school: "St. Mary's College Kisubi", district: "Wakiso", category: "STEM", initials: "SI", accent: "from-emerald-700 via-teal-900 to-slate-950", members: 84, description: "Students exploring science, engineering and practical solutions." },
-  { id: 2, name: "Young Environmentalists", school: "Ntare School", district: "Mbarara", category: "Environment", initials: "YE", accent: "from-lime-800 via-green-950 to-slate-950", members: 62, description: "Taking action on conservation, climate and cleaner communities." },
-  { id: 3, name: "Debate & Public Speaking", school: "Gulu High School", district: "Gulu", category: "Leadership", initials: "DP", accent: "from-cyan-800 via-slate-900 to-slate-950", members: 47, description: "Building confident speakers and thoughtful young leaders." },
-  { id: 4, name: "Young Entrepreneurs", school: "King's College Budo", district: "Wakiso", category: "Business", initials: "YE", accent: "from-amber-800 via-orange-950 to-slate-950", members: 53, description: "Turning student ideas into useful products and ventures." },
-  { id: 5, name: "Robotics & Coding", school: "Mengo Senior School", district: "Kampala", category: "STEM", initials: "RC", accent: "from-violet-800 via-indigo-950 to-slate-950", members: 39, description: "Learning to build with code, electronics and robotics." },
-  { id: 6, name: "Community Action Club", school: "Bishop's Senior School", district: "Mukono", category: "Community", initials: "CA", accent: "from-rose-800 via-red-950 to-slate-950", members: 71, description: "Organising student-led service and community projects." },
-];
-
-const events: EventItem[] = [
-  { id: 1, title: "National Student Innovation Meetup", host: "Verified partner event", date: "18 Jan 2027", location: "Kampala, Uganda", type: "Innovation" },
-  { id: 2, title: "Inter-School Debate Forum", host: "School-hosted event", date: "24 Jan 2027", location: "Wakiso, Uganda", type: "Leadership" },
-  { id: 3, title: "Green Schools Challenge", host: "Youth environment network", date: "06 Feb 2027", location: "Mbarara, Uganda", type: "Environment" },
-];
+const clubs: Club[] = [];
+const events: EventItem[] = [];
 
 const nav = [
   ["Overview", LayoutDashboard], ["Discover clubs", Compass], ["My clubs", Users],
@@ -41,7 +29,7 @@ export default function Home() {
   const [interested, setInterested] = useState<number[]>([]);
   const [mobileNav, setMobileNav] = useState(false);
   const [showEventForm, setShowEventForm] = useState(false);
-  const [notice, setNotice] = useState("Preview mode · interactions are currently saved in this browser session only.");
+  const [notice, setNotice] = useState("Live club and event submissions will appear here after organiser and school verification.");
 
   const visibleClubs = useMemo(() => clubs.filter((club) => {
     const matchesCategory = category === "All" || club.category === category;
@@ -54,13 +42,13 @@ export default function Home() {
   function toggleConnection(id: number) {
     const exists = connected.includes(id);
     setConnected((current) => exists ? current.filter((item) => item !== id) : [...current, id]);
-    setNotice(exists ? "Connection request withdrawn in this preview." : "Connection request created in this preview. Sign-in and server storage are not connected yet.");
+    setNotice(exists ? "Connection request withdrawn." : "Sign in to send a connection request once verified profiles are available.");
   }
 
   function toggleInterest(id: number) {
     const exists = interested.includes(id);
     setInterested((current) => exists ? current.filter((item) => item !== id) : [...current, id]);
-    setNotice(exists ? "Removed from your interested events." : "Added to your interested events in this preview.");
+    setNotice(exists ? "Event removed from your interests." : "Event saved to your interests.");
   }
 
   return (
@@ -80,7 +68,7 @@ export default function Home() {
           <div className="text-sm font-semibold">Verified community</div>
           <p className="mt-1 text-xs leading-5 text-zinc-500">Independent organisations, schools and club leaders are reviewed before receiving verified status.</p>
         </div>
-        <button onClick={() => { setActive("Settings"); setNotice("Settings are a preview placeholder until accounts are enabled."); }} className="mt-4 flex items-center gap-3 px-3 py-2 text-sm text-zinc-500"><Settings size={17}/> Settings</button>
+        <button onClick={() => { setActive("Settings"); setNotice("Account settings will be available after sign-in."); }} className="mt-4 flex items-center gap-3 px-3 py-2 text-sm text-zinc-500"><Settings size={17}/> Settings</button>
       </aside>
 
       {mobileNav && <button aria-label="Close navigation overlay" onClick={() => setMobileNav(false)} className="fixed inset-0 z-20 bg-black/60 md:hidden"/>}
@@ -89,7 +77,7 @@ export default function Home() {
         <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-white/10 bg-[#080a09]/90 px-4 py-4 backdrop-blur-xl md:px-9">
           <div className="flex items-center gap-2 md:hidden"><button onClick={() => setMobileNav(true)} aria-label="Open menu" className="text-zinc-300"><Menu size={20}/></button><div className="grid h-9 w-9 place-items-center rounded-lg bg-emerald-500 text-black"><UsersRound size={19}/></div><b>CLUB NEXUS</b></div>
           <label className="flex w-full max-w-xl items-center gap-3 rounded-xl border border-white/10 bg-white/[.04] px-4 py-3"><Search size={17} className="shrink-0 text-zinc-500"/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search clubs, schools, events and districts..." className="w-full bg-transparent text-sm text-white outline-none placeholder:text-zinc-600"/></label>
-          <div className="flex shrink-0 items-center gap-2"><Link href="/login" className="hidden rounded-lg border border-white/10 px-3 py-2 text-xs text-zinc-300 hover:bg-white/5 sm:inline-flex">Sign in</Link><Link href="/register" className="hidden rounded-lg bg-emerald-500 px-3 py-2 text-xs font-semibold text-black hover:bg-emerald-400 sm:inline-flex">Join Nexus</Link><button aria-label="Notifications" onClick={() => setNotice("You have no new notifications in this preview.")} className="text-zinc-400 hover:text-white"><Bell size={19}/></button><div className="grid h-9 w-9 place-items-center rounded-full border border-emerald-400/30 bg-emerald-500/10 text-xs font-bold text-emerald-300">CN</div></div>
+          <div className="flex shrink-0 items-center gap-2"><Link href="/login" className="hidden rounded-lg border border-white/10 px-3 py-2 text-xs text-zinc-300 hover:bg-white/5 sm:inline-flex">Sign in</Link><Link href="/register" className="hidden rounded-lg bg-emerald-500 px-3 py-2 text-xs font-semibold text-black hover:bg-emerald-400 sm:inline-flex">Join Nexus</Link><button aria-label="Notifications" onClick={() => setNotice("Notifications will appear here when you sign in.")} className="text-zinc-400 hover:text-white"><Bell size={19}/></button><div className="grid h-9 w-9 place-items-center rounded-full border border-emerald-400/30 bg-emerald-500/10 text-xs font-bold text-emerald-300">CN</div></div>
         </header>
 
         <div className="mx-auto max-w-7xl px-4 py-7 md:px-9 md:py-8">
@@ -111,7 +99,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><div><h2 className="text-xl font-semibold">{active === "My clubs" ? "Your clubs" : active === "Nexus Connect" ? "Find club collaborators" : "Featured clubs"}</h2><p className="mt-1 text-xs text-zinc-500">Sample listings for the interactive preview. School verification is not yet live.</p></div><div className="flex items-center gap-2 text-xs text-zinc-500"><SlidersHorizontal size={14}/>{visibleClubs.length} clubs</div></div>
+            <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><div><h2 className="text-xl font-semibold">{active === "My clubs" ? "Your clubs" : active === "Nexus Connect" ? "Find club collaborators" : "Featured clubs"}</h2><p className="mt-1 text-xs text-zinc-500">Only verified school and club listings will appear here.</p></div><div className="flex items-center gap-2 text-xs text-zinc-500"><SlidersHorizontal size={14}/>{visibleClubs.length} verified listings</div></div>
             <div className="mb-5 flex flex-wrap gap-2">{["All","STEM","Environment","Leadership","Business","Community"].map((item) => <button key={item} onClick={() => setCategory(item)} className={`rounded-full border px-3 py-2 text-xs transition ${category === item ? "border-emerald-400/40 bg-emerald-500/15 text-emerald-300" : "border-white/10 text-zinc-400 hover:border-white/25"}`}>{item}</button>)}</div>
             <div className="-mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-4 [scrollbar-width:thin] [scrollbar-color:#245b40_transparent]">
               {visibleClubs.map((club) => <article key={club.id} className="w-[min(82vw,310px)] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/10 bg-[#111512] transition hover:-translate-y-0.5 hover:border-emerald-400/25 sm:w-[300px] xl:w-[calc((100%-2rem)/3)]">
@@ -119,13 +107,13 @@ export default function Home() {
                 <div className="p-5"><h3 className="font-semibold">{club.name}</h3><p className="mt-1 text-xs text-zinc-500">{club.school} · {club.district}</p><p className="mt-3 min-h-10 text-xs leading-5 text-zinc-400">{club.description}</p><div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4"><span className="text-xs text-zinc-500">Preview listing · unverified</span><button onClick={() => toggleConnection(club.id)} className={`rounded-lg px-3 py-2 text-xs font-semibold ${connected.includes(club.id) ? "border border-emerald-400/30 bg-emerald-500/10 text-emerald-300" : "bg-emerald-500 text-black hover:bg-emerald-400"}`}>{connected.includes(club.id) ? "Requested" : "Connect"}</button></div></div>
               </article>)}
             </div>
-            {visibleClubs.length === 0 && <div className="rounded-2xl border border-dashed border-white/15 p-10 text-center text-sm text-zinc-500">No clubs match that search. Try another name or category.</div>}
+            {visibleClubs.length === 0 && <div className="rounded-2xl border border-dashed border-white/15 p-10 text-center text-sm text-zinc-500">No verified club listings are published yet. Club profiles will appear after school verification.</div>}
           </>}
 
           {(active === "Overview" || active === "Events") && <section className="mt-10">
-            <div className="mb-4 flex items-end justify-between gap-3"><div><h2 className="text-xl font-semibold">Upcoming events</h2><p className="mt-1 text-xs text-zinc-500">Sample events · dates and organisers require verification before launch.</p></div><button onClick={() => setShowEventForm(true)} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-zinc-300 hover:bg-white/5">Suggest an event +</button></div>
+            <div className="mb-4 flex items-end justify-between gap-3"><div><h2 className="text-xl font-semibold">Upcoming events</h2><p className="mt-1 text-xs text-zinc-500">Events listed here are independently organised. See the organiser's source before registering.</p></div><button onClick={() => setShowEventForm(true)} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-zinc-300 hover:bg-white/5">Suggest an event +</button></div>
             <div className="grid gap-3 lg:grid-cols-3">{visibleEvents.map((event) => <article key={event.id} className="rounded-2xl border border-white/10 bg-[#111512] p-5"><div className="mb-4 flex items-center justify-between"><span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[10px] text-emerald-300">{event.type}</span><CalendarDays size={17} className="text-emerald-400"/></div><h3 className="font-semibold">{event.title}</h3><p className="mt-2 text-xs text-zinc-500">{event.host}</p><div className="mt-4 space-y-2 text-xs text-zinc-400"><div className="flex items-center gap-2"><CalendarDays size={14}/>{event.date}</div><div className="flex items-center gap-2"><MapPin size={14}/>{event.location}</div></div><button onClick={() => toggleInterest(event.id)} className={`mt-5 flex w-full items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold ${interested.includes(event.id) ? "border border-emerald-400/30 bg-emerald-500/10 text-emerald-300" : "bg-white/5 text-white hover:bg-white/10"}`}>{interested.includes(event.id) ? <><Check size={14}/> Interested</> : "I'm interested"}</button></article>)}</div>
-            {visibleEvents.length === 0 && <p className="rounded-xl border border-white/10 p-6 text-sm text-zinc-500">No events match your search.</p>}
+            {visibleEvents.length === 0 && <p className="rounded-xl border border-white/10 p-6 text-sm text-zinc-500">No verified upcoming events are currently published on the dashboard. Visit the events directory for sourced listings.</p>}
           </section>}
 
           {(active === "Projects" || active === "Opportunities" || active === "Organisations" || active === "Settings") && <section className="mt-8 rounded-2xl border border-white/10 bg-[#111512] p-7"><div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400"><Handshake size={21}/></div><h2 className="text-lg font-semibold">{active} workspace</h2><p className="mt-2 max-w-xl text-sm leading-6 text-zinc-500">This section is scaffolded for the next build stage. It will become available when verified accounts, school approvals and database storage are configured.</p><button onClick={() => setNotice(`${active} has been added to the planned build queue.`)} className="mt-5 rounded-lg border border-white/10 px-4 py-2.5 text-xs text-zinc-200 hover:bg-white/5">Add to build queue</button></section>}
@@ -134,7 +122,7 @@ export default function Home() {
         </div>
       </section>
 
-      {showEventForm && <div className="fixed inset-0 z-40 grid place-items-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-labelledby="event-dialog-title"><div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#111512] p-6 shadow-2xl"><div className="flex items-center justify-between"><h2 id="event-dialog-title" className="text-lg font-semibold">Suggest an event</h2><button onClick={() => setShowEventForm(false)} aria-label="Close dialog" className="text-zinc-500 hover:text-white"><X size={18}/></button></div><p className="mt-2 text-xs leading-5 text-zinc-500">This preview form does not publish events. Live submissions will require an authenticated organiser and school approval.</p><form className="mt-5 space-y-3" onSubmit={(event) => { event.preventDefault(); setShowEventForm(false); setNotice("Your sample event suggestion was captured in the preview only. Live submission is not enabled."); }}><input required minLength={3} placeholder="Event name" className="w-full rounded-lg border border-white/10 bg-black/20 px-3 py-3 text-sm outline-none focus:border-emerald-400/50"/><input required placeholder="Host school or organisation" className="w-full rounded-lg border border-white/10 bg-black/20 px-3 py-3 text-sm outline-none focus:border-emerald-400/50"/><input required placeholder="Proposed date" className="w-full rounded-lg border border-white/10 bg-black/20 px-3 py-3 text-sm outline-none focus:border-emerald-400/50"/><div className="flex justify-end gap-2 pt-2"><button type="button" onClick={() => setShowEventForm(false)} className="rounded-lg px-4 py-2 text-xs text-zinc-400">Cancel</button><button type="submit" className="rounded-lg bg-emerald-500 px-4 py-2 text-xs font-semibold text-black">Submit suggestion</button></div></form></div></div>}
+      {showEventForm && <div className="fixed inset-0 z-40 grid place-items-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-labelledby="event-dialog-title"><div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#111512] p-6 shadow-2xl"><div className="flex items-center justify-between"><h2 id="event-dialog-title" className="text-lg font-semibold">Suggest an event</h2><button onClick={() => setShowEventForm(false)} aria-label="Close dialog" className="text-zinc-500 hover:text-white"><X size={18}/></button></div><p className="mt-2 text-xs leading-5 text-zinc-500">This preview form does not publish events. Live submissions will require an authenticated organiser and school approval.</p><form className="mt-5 space-y-3" onSubmit={(event) => { event.preventDefault(); setShowEventForm(false); setNotice("Event submissions will open to verified organisers after the database is connected."); }}><input required minLength={3} placeholder="Event name" className="w-full rounded-lg border border-white/10 bg-black/20 px-3 py-3 text-sm outline-none focus:border-emerald-400/50"/><input required placeholder="Host school or organisation" className="w-full rounded-lg border border-white/10 bg-black/20 px-3 py-3 text-sm outline-none focus:border-emerald-400/50"/><input required placeholder="Proposed date" className="w-full rounded-lg border border-white/10 bg-black/20 px-3 py-3 text-sm outline-none focus:border-emerald-400/50"/><div className="flex justify-end gap-2 pt-2"><button type="button" onClick={() => setShowEventForm(false)} className="rounded-lg px-4 py-2 text-xs text-zinc-400">Cancel</button><button type="submit" className="rounded-lg bg-emerald-500 px-4 py-2 text-xs font-semibold text-black">Submit suggestion</button></div></form></div></div>}
     </main>
   );
 }
