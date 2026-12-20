@@ -1,103 +1,90 @@
-# Club Nexus starter
+# Club Nexus
 
-A dark, responsive Next.js starter for the Uganda-first school club network.
+A Uganda-first network connecting school clubs, student leaders, independent organisations, events, opportunities and venues.
 
-## Included in this starter
-- Dark emerald discovery dashboard UI
-- Initial Prisma data model for users, schools, clubs, organisations, connections, admin appointments and audit logs
-- Founder bootstrap endpoint guarded by a server-only secret and an allowlisted founder email
-- No public route for assigning Founder privileges
+## Current foundation
 
-## Requirements
+- Responsive dark / emerald dashboard and horizontal featured-club slider.
+- Member and organisation registration pages.
+- Password hashing with bcrypt and signed, HTTP-only session cookies.
+- Pending-review onboarding for all new accounts.
+- Organisation application approval and member account review in the protected admin area.
+- Prisma data model for schools, clubs, organisations, events, venues, venue requests, connections, admin appointments and audit logs.
+- Founder bootstrap endpoint with a server-only secret, allowlisted email and password hashing.
+- Venue hosting request interface and independently organised event directory.
+- No public registration path can assign Founder or other platform-admin roles.
+
+## Required environment
+
 - Node.js LTS
-- PostgreSQL database
-- VS Code (recommended)
+- PostgreSQL
+- `DATABASE_URL`
+- `AUTH_SECRET` (at least 32 characters, private)
+- `BOOTSTRAP_SECRET` (a separate long random secret, private)
+- `FOUNDER_EMAIL` (the founder's controlled email address)
 
-## Setup
+Copy `.env.example` to `.env`. Generate secrets separately:
 
-1. Extract the ZIP and open the `club-nexus` folder in VS Code.
-2. Open Terminal in VS Code.
-3. Install packages:
+```bash
+openssl rand -base64 48
+```
 
-   ```bash
-   npm install
-   ```
+Never commit real environment secrets or place them in frontend code.
 
-4. Copy `.env.example` to `.env` and fill in a PostgreSQL connection string.
-5. Generate a long bootstrap secret:
+## Local setup
 
-   ```bash
-   openssl rand -base64 32
-   ```
+```bash
+npm install
+npx prisma generate
+npx prisma db push
+npm run dev
+```
 
-   On Windows PowerShell, you can also generate one with:
+Open http://localhost:3000.
 
-   ```powershell
-   [Convert]::ToBase64String((1..48 | ForEach-Object { Get-Random -Maximum 256 }))
-   ```
+For production, use a managed PostgreSQL database with backups and use Prisma migrations rather than relying on repeated schema pushes. Configure the same environment variables in Vercel before enabling registration.
 
-   Put it in `BOOTSTRAP_SECRET`. Set `FOUNDER_EMAIL` to an email address you control.
+## Initialise the Founder account
 
-6. Create the database tables and Prisma client:
-
-   ```bash
-   npx prisma generate
-   npx prisma migrate dev --name init
-   ```
-
-7. Start the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-8. Visit http://localhost:3000.
-
-## Founder bootstrap
-
-The endpoint is `POST /api/bootstrap`. It can initialise exactly one Founder account and only for the email in `FOUNDER_EMAIL`. It requires the secret in the request body:
+After configuring the database and secrets, call `POST /api/bootstrap` from a trusted environment. The JSON body must contain:
 
 ```json
 {
   "secret": "YOUR_BOOTSTRAP_SECRET",
-  "email": "founder@example.com",
-  "displayName": "Club Nexus Founder"
+  "email": "the-exact-address-in-FOUNDER_EMAIL",
+  "displayName": "Club Nexus Founder",
+  "password": "a-unique-strong-password"
 }
 ```
 
-Do not expose this secret in frontend code, commit it, or share it. Invoke the endpoint only from a trusted local/admin environment. Remove or disable the bootstrap route after the founder account is securely initialised.
+The endpoint can initialise one Founder only. It stores a bcrypt password hash and writes an audit record. Do not put the bootstrap secret in a browser form, frontend code, source control or public documentation. Disable or remove the bootstrap endpoint after the Founder account is initialised.
 
-**Important:** This endpoint creates the founder role record, but does not itself implement login, password handling, sessions, email verification, or production-grade account recovery. Add and test an authentication provider before allowing anyone to sign in. The dashboard currently uses sample content and is not yet connected to live database records.
+## Account behaviour
 
-## Governance rules to implement next
-- Committee admin appointment: both Founder and Deputy Administrator approvals required.
-- Founder retains final approval on major platform decisions.
-- Every administrator has an individual account and least-privilege permissions.
-- Record privileged actions in AuditLog.
-- Keep student-to-adult communication within verified, supervised channels.
+- Individual accounts register as pending. The actual platform role remains `CLUB_MEMBER`; requested president/patron roles are claims awaiting separate verification.
+- Organisation accounts create a pending organisation and a pending representative account.
+- Administrators can approve or reject pending individual accounts and organisation applications from `/admin`.
+- Approving an organisation activates its representative account. Rejected applications are suspended.
+- Login uses a signed, HTTP-only, same-site cookie. Suspended accounts cannot sign in.
+- The admin page checks the signed-in user's role and active status on the server.
 
+## Governance and safeguarding
 
-## Current product preview
+- Founder retains final approval over major platform decisions.
+- Committee administrator appointments require joint Founder and Deputy Administrator approval.
+- Each administrator uses an individual account with role-based permissions.
+- Privileged review decisions are written to the audit log.
+- School leadership claims are not automatically granted when an account is approved.
+- Student profiles should expose minimal information; student-to-adult communication must use verified, supervised channels.
+- Add email verification, password recovery, request throttling, stronger monitoring and a documented moderation/appeals process before public launch.
 
-The project now includes:
-- Main Club Nexus dashboard with horizontal featured-club slider.
-- Branded sign-in page at `/login` and registration page at `/register`.
-- Events calendar and archive at `/events`, with upcoming and past-event demo cards.
-- People discovery at `/people`, with sample connection-request interactions.
-- Brand metadata and responsive dark/emerald visual identity.
+## Authenticity policy
 
-## Important: not ready for real student accounts yet
+- Never invent events, dates, organisers, venues, attendees, testimonials, partnerships, ratings or statistics.
+- Prefer photographs and announcements from the relevant organiser's official website or social channels, with permission and credit where appropriate.
+- If an authentic image is unavailable, use a neutral placeholder or no image.
+- Clearly mark unverified submissions and demo content.
 
-The authentication screens are currently presentation-only. They do not create accounts, authenticate passwords, issue sessions, verify email addresses, or recover accounts. Demo event records and people profiles are fictional/illustrative; image URLs are visual placeholders, not proof that the pictured people attended the named events. Connection requests currently change only local browser state.
+## Current limitations — not yet production ready
 
-Before public launch, complete these items:
-
-1. **Authentication:** choose and configure a managed authentication provider; enable email verification, secure sessions, password reset, rate limiting and account suspension.
-2. **Database:** configure production PostgreSQL, run migrations, seed verified schools and connect event, club, profile and connection records to the database.
-3. **Verification:** implement school registration and verification, patron approval, and verification of club presidents and partner organisations.
-4. **Student safeguarding:** use minimal public profile fields, consent-based discovery, report/block tools, moderation, school-approved adult contact channels and no unrestricted private student-to-adult messaging.
-5. **Events:** replace demo cards with confirmed event details, organisers, dates, registration rules and photographs that the school/organiser has permission to publish.
-6. **Governance:** enforce role permissions on the server, Founder/Deputy joint approval for committee appointments, Founder final approval for major platform decisions and audit logs.
-7. **Production checks:** configure secrets in Vercel, test all routes and mobile layouts, check accessibility, set up backups and error monitoring, and connect the production domain.
-
-Do not announce the site as a fully operational student network until these controls and real data are in place.
+Authentication routes and database-backed account review have been added, but they will not operate until a real PostgreSQL database and the required Vercel environment variables are configured and the Prisma schema is pushed/migrated. There is not yet an email verification or password-reset flow, rate limiting, a full granular permission matrix, or complete live messaging/connection and venue booking workflows. The event and club dashboard still contains preview content that must be replaced by verified records before public release.
