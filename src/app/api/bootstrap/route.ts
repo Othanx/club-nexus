@@ -22,7 +22,7 @@ function safeEqual(a: string, b: string) {
 export async function POST(request: NextRequest) {
   const configuredSecret = process.env.BOOTSTRAP_SECRET;
   const founderEmail = process.env.FOUNDER_EMAIL?.toLowerCase();
-  if (!configuredSecret || !founderEmail || !process.env.DATABASE_URL) {
+  if (!configuredSecret || !founderEmail || !process.env.HERE_POSTGRES_PRISMA_URL) {
     return NextResponse.json({ error: "Founder bootstrap is not configured." }, { status: 503 });
   }
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
