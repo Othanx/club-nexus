@@ -19,38 +19,29 @@ enum PlatformRole {
   EVENT_ORGANISER
 }
 
-enum AccountStatus {
-  PENDING
-  ACTIVE
-  SUSPENDED
-}
-
-enum ApprovalStatus {
-  PENDING
-  APPROVED
-  REJECTED
-}
-
-enum ConnectionStatus {
-  PENDING
-  ACCEPTED
-  DECLINED
-  BLOCKED
-}
+enum AccountStatus { PENDING ACTIVE SUSPENDED }
+enum ApprovalStatus { PENDING APPROVED REJECTED }
+enum ConnectionStatus { PENDING ACCEPTED DECLINED BLOCKED }
+enum VenueRequestStatus { PENDING UNDER_REVIEW APPROVED DECLINED CANCELLED }
+enum EventStatus { DRAFT SUBMITTED VERIFIED PUBLISHED CANCELLED COMPLETED }
 
 model User {
-  id             String        @id @default(cuid())
-  email          String        @unique
-  displayName    String
-  role           PlatformRole  @default(CLUB_MEMBER)
-  status         AccountStatus @default(PENDING)
-  emailVerified  DateTime?
-  createdAt      DateTime      @default(now())
-  updatedAt      DateTime      @updatedAt
-  sentConnections Connection[] @relation("ConnectionSender")
-  receivedConnections Connection[] @relation("ConnectionReceiver")
-  appointments   AdminAppointment[]
-  auditEntries   AuditLog[]
+  id                    String        @id @default(cuid())
+  email                 String        @unique
+  displayName           String
+  passwordHash          String?
+  role                  PlatformRole  @default(CLUB_MEMBER)
+  status                AccountStatus @default(PENDING)
+  emailVerified         DateTime?
+  organisationId        String?
+  organisation          Organisation? @relation(fields: [organisationId], references: [id])
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+  sentConnections       Connection[]  @relation("ConnectionSender")
+  receivedConnections   Connection[]  @relation("ConnectionReceiver")
+  appointments          AdminAppointment[]
+  auditEntries          AuditLog[]
+  venueRequests         VenueRequest[]
 }
 
 model School {
@@ -64,13 +55,13 @@ model School {
 }
 
 model Club {
-  id          String   @id @default(cuid())
+  id          String       @id @default(cuid())
   name        String
   category    String
   description String?
   schoolId    String
-  school      School   @relation(fields: [schoolId], references: [id])
-  createdAt   DateTime @default(now())
+  school      School       @relation(fields: [schoolId], references: [id])
+  createdAt   DateTime     @default(now())
   memberships Membership[]
 }
 
@@ -86,11 +77,72 @@ model Membership {
 }
 
 model Organisation {
-  id          String   @id @default(cuid())
+  id          String       @id @default(cuid())
   name        String
   description String?
+  contactEmail String?
+  website     String?
+  district    String?
+  status      ApprovalStatus @default(PENDING)
   verifiedAt  DateTime?
-  createdAt   DateTime @default(now())
+  createdAt   DateTime     @default(now())
+  users       User[]
+  venues      Venue[]
+  events      EventListing[]
+  venueRequests VenueRequest[]
+}
+
+model EventListing {
+  id             String      @id @default(cuid())
+  title          String
+  description    String?
+  category       String
+  startAt        DateTime?
+  endAt          DateTime?
+  venueText      String?
+  officialUrl    String
+  imageUrl       String?
+  status         EventStatus @default(SUBMITTED)
+  organiserId    String
+  organiser      Organisation @relation(fields: [organiserId], references: [id])
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+}
+
+model Venue {
+  id              String       @id @default(cuid())
+  name            String
+  description     String?
+  address         String
+  district        String
+  capacity        Int?
+  facilities      String[]
+  indicativePrice String?
+  imageUrl        String?
+  officialUrl     String?
+  available       Boolean      @default(true)
+  ownerId         String
+  owner           Organisation @relation(fields: [ownerId], references: [id])
+  requests        VenueRequest[]
+  createdAt       DateTime     @default(now())
+}
+
+model VenueRequest {
+  id               String             @id @default(cuid())
+  venueId          String
+  venue            Venue              @relation(fields: [venueId], references: [id])
+  requesterId      String
+  requester        User               @relation(fields: [requesterId], references: [id])
+  organisationId   String
+  organisation     Organisation       @relation(fields: [organisationId], references: [id])
+  eventName        String
+  eventDescription String?
+  preferredDate    DateTime
+  expectedGuests   Int
+  requirements     String?
+  status           VenueRequestStatus @default(PENDING)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
 }
 
 model Connection {
@@ -105,14 +157,14 @@ model Connection {
 }
 
 model AdminAppointment {
-  id             String         @id @default(cuid())
-  nomineeId      String
-  proposedRole   PlatformRole
-  status         ApprovalStatus @default(PENDING)
+  id                String         @id @default(cuid())
+  nomineeId         String
+  proposedRole      PlatformRole
+  status            ApprovalStatus @default(PENDING)
   founderApprovedAt DateTime?
-  deputyApprovedAt DateTime?
-  createdAt      DateTime       @default(now())
-  nominee        User           @relation(fields: [nomineeId], references: [id])
+  deputyApprovedAt  DateTime?
+  createdAt         DateTime       @default(now())
+  nominee           User           @relation(fields: [nomineeId], references: [id])
 }
 
 model AuditLog {
