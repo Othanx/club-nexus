@@ -1,0 +1,127 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PlatformRole {
+  FOUNDER
+  DEPUTY_ADMIN
+  COMMITTEE_ADMIN
+  SCHOOL_ADMIN
+  CLUB_PATRON
+  CLUB_PRESIDENT
+  CLUB_MEMBER
+  ORGANISATION_ADMIN
+  EVENT_ORGANISER
+}
+
+enum AccountStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ConnectionStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  BLOCKED
+}
+
+model User {
+  id             String        @id @default(cuid())
+  email          String        @unique
+  displayName    String
+  role           PlatformRole  @default(CLUB_MEMBER)
+  status         AccountStatus @default(PENDING)
+  emailVerified  DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  sentConnections Connection[] @relation("ConnectionSender")
+  receivedConnections Connection[] @relation("ConnectionReceiver")
+  appointments   AdminAppointment[]
+  auditEntries   AuditLog[]
+}
+
+model School {
+  id          String   @id @default(cuid())
+  name        String
+  district    String
+  region      String
+  verifiedAt  DateTime?
+  createdAt   DateTime @default(now())
+  clubs       Club[]
+}
+
+model Club {
+  id          String   @id @default(cuid())
+  name        String
+  category    String
+  description String?
+  schoolId    String
+  school      School   @relation(fields: [schoolId], references: [id])
+  createdAt   DateTime @default(now())
+  memberships Membership[]
+}
+
+model Membership {
+  id        String   @id @default(cuid())
+  userId    String
+  clubId    String
+  title     String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  club      Club     @relation(fields: [clubId], references: [id])
+  @@unique([userId, clubId])
+}
+
+model Organisation {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  verifiedAt  DateTime?
+  createdAt   DateTime @default(now())
+}
+
+model Connection {
+  id          String           @id @default(cuid())
+  senderId    String
+  receiverId  String
+  status      ConnectionStatus @default(PENDING)
+  createdAt   DateTime         @default(now())
+  sender      User             @relation("ConnectionSender", fields: [senderId], references: [id])
+  receiver    User             @relation("ConnectionReceiver", fields: [receiverId], references: [id])
+  @@unique([senderId, receiverId])
+}
+
+model AdminAppointment {
+  id             String         @id @default(cuid())
+  nomineeId      String
+  proposedRole   PlatformRole
+  status         ApprovalStatus @default(PENDING)
+  founderApprovedAt DateTime?
+  deputyApprovedAt DateTime?
+  createdAt      DateTime       @default(now())
+  nominee        User           @relation(fields: [nomineeId], references: [id])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String
+  action     String
+  targetType String
+  targetId   String
+  metadata   Json?
+  createdAt  DateTime @default(now())
+  actor      User     @relation(fields: [actorId], references: [id])
+}
