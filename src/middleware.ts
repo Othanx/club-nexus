@@ -22,20 +22,22 @@ export async function middleware(request: NextRequest) {
   const secret = process.env.AUTH_SECRET;
   let authenticated = false;
   let pendingAccount = false;
+  let pendingOrganisation = false;
 
   if (token && secret && secret.length >= 32) {
     try {
       const { payload } = await jwtVerify(token, new TextEncoder().encode(secret));
       authenticated = Boolean(payload.sub);
       pendingAccount = payload.status === "PENDING";
+      pendingOrganisation = pendingAccount && payload.role === "ORGANISATION_ADMIN";
     } catch {
       authenticated = false;
     }
   }
 
   if (authenticated) {
-    if (pendingAccount && pathname !== "/account" && pathname !== "/api/auth/me" && pathname !== "/api/auth/logout") {
-      if (pathname.startsWith("/api/")) return NextResponse.json({ error: "Your account is awaiting verification." }, { status: 403 });
+    if (pendingOrganisation && pathname !== "/account" && pathname !== "/api/auth/me" && pathname !== "/api/auth/logout") {
+      if (pathname.startsWith("/api/")) return NextResponse.json({ error: "Your organisation is awaiting verification." }, { status: 403 });
       return NextResponse.redirect(new URL("/account", request.url));
     }
     return NextResponse.next();
