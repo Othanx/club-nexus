@@ -5,7 +5,7 @@ const COOKIE_NAME = "club_nexus_session";
 const PUBLIC_PATHS = new Set([
   "/login", "/register",
   "/api/auth/login", "/api/auth/register", "/api/auth/logout", "/api/auth/me",
-  "/api/bootstrap", "/club-nexus-logo.svg", "/favicon.ico",
+  "/api/bootstrap", "/api/health", "/club-nexus-logo.svg", "/favicon.ico", "/favicon.svg", "/icon.svg",
 ]);
 
 export async function middleware(request: NextRequest) {
