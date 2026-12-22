@@ -41,10 +41,13 @@ export default function RegisterPage(){
   }
   return <main className="flex min-h-screen items-center justify-center bg-[#080b0a] px-4 py-10 text-white">
     <div className="grid w-full max-w-5xl overflow-hidden rounded-[28px] border border-white/10 glass-panel shadow-2xl backdrop-blur-xl md:grid-cols-[.85fr_1.15fr]">
-      <section className="hidden flex-col justify-between bg-[radial-gradient(circle_at_80%_20%,#17623c,transparent_45%),linear-gradient(145deg,#0d281b,#080a09)] p-10 md:flex">
+      <section className="relative flex min-h-[250px] flex-col justify-between overflow-hidden bg-[#07130d] p-7 sm:p-9 md:min-h-[680px] md:p-10">
+        <img src="https://digitalpromise.org/wp-content/uploads/2025/11/Children-showcasing-their-bootcamp-innovations.jpg" alt="Students presenting their innovations at a STEM bootcamp" className="absolute inset-0 h-full w-full object-cover object-center" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,15,10,.56)_0%,rgba(4,15,10,.18)_38%,rgba(4,15,10,.92)_100%)]"/>
+        <div className="absolute inset-0 bg-[linear-gradient(125deg,rgba(8,45,27,.5),transparent_58%)]"/>
         <Link href="/" className="flex items-center gap-3"><img src="/club-nexus-logo.svg" alt="Club Nexus" className="h-16 w-24 object-contain" /></Link>
         <div><div className="text-xs font-semibold uppercase tracking-[.22em] text-emerald-300">Join the network</div><h1 className="mt-4 text-4xl font-semibold leading-tight">Make connections that move ideas forward.</h1><p className="mt-4 text-sm leading-6 text-emerald-50/60">A trusted space for school clubs, students and organisations to discover, collaborate and create opportunities.</p></div>
-        <p className="text-xs text-white/35">Uganda first · Built for school communities</p>
+        <p className="text-xs text-white/60">Uganda first · Built for school communities</p>
       </section>
       <section className="p-7 sm:p-10 md:p-12">
         <Link href="/" className="mb-7 inline-flex items-center gap-2 text-xs text-zinc-400 hover:text-white"><ArrowLeft size={14}/> Back</Link>
@@ -90,7 +93,7 @@ export default function RegisterPage(){
               </datalist>
               <span className="mt-1 block text-[10px] text-zinc-600">Choose a suggestion or type your school's full name if it is not listed.</span>
             </label>
-            <label className="text-xs text-zinc-300">Requested role<select name="requestedRole" className="mt-2 w-full rounded-xl border border-white/10 bg-[#151a16] px-4 py-3 text-sm outline-none"><option value="CLUB_MEMBER">Club member</option><option value="CLUB_PRESIDENT">Club president (verification required)</option><option value="CLUB_PATRON">Club patron / teacher (verification required)</option></select></label>
+            <label className="text-xs text-zinc-300">Requested role<select name="requestedRole" className="mt-2 w-full rounded-xl border border-white/10 bg-[#151a16] px-4 py-3 text-sm outline-none"><option value="CLUB_MEMBER">Club member (instant access)</option><option value="CLUB_PRESIDENT">Club president (admin verification)</option></select></label>
           </>:<>
             <label className="text-xs text-zinc-300 sm:col-span-2">Organisation name<input name="organisationName" required minLength={2} maxLength={160} placeholder="Registered organisation name" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none focus:border-emerald-400/50"/></label>
             <label className="text-xs text-zinc-300">Website (optional)<input name="organisationWebsite" type="url" placeholder="https://example.org" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none focus:border-emerald-400/50"/></label>
@@ -103,7 +106,7 @@ export default function RegisterPage(){
         </form>
         {message&&<p role="status" className="mt-4 rounded-xl border border-white/10 bg-white/[.04] p-3 text-xs leading-5 text-zinc-300">{message}</p>}
         <p className="mt-7 text-center text-sm text-zinc-500">Already registered? <Link href="/login" className="font-semibold text-emerald-400">Sign in</Link></p>
-        <p className="mt-6 text-[10px] leading-5 text-zinc-600">New accounts begin pending review. Student accounts are limited to appropriate school-community use. Organisation accounts must be verified before submitting public events or venue listings.</p>
+        <p className="mt-6 text-[10px] leading-5 text-zinc-600">Club member accounts are activated immediately. Club president applications and organisation accounts require administration verification before their additional privileges are enabled.</p>
       </section>
     </div>
   </main>;
