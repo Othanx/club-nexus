@@ -13,17 +13,22 @@ export default function RegisterPage(){
   async function submit(e:FormEvent<HTMLFormElement>){
     e.preventDefault();setBusy(true);setMessage("");
     const form=new FormData(e.currentTarget);
-    const payload={
+    const payload=accountType==="individual" ? {
       accountType,
       displayName:form.get("displayName"),
       email:form.get("email"),
       password:form.get("password"),
       schoolName:form.get("schoolName"),
       requestedRole:form.get("requestedRole"),
+    } : {
+      accountType,
+      displayName:form.get("displayName"),
+      email:form.get("email"),
+      password:form.get("password"),
       organisationName:form.get("organisationName"),
-      organisationWebsite:form.get("organisationWebsite"),
-      organisationDistrict:form.get("organisationDistrict"),
-      organisationDescription:form.get("organisationDescription"),
+      organisationWebsite:form.get("organisationWebsite") || "",
+      organisationDistrict:form.get("organisationDistrict") || "",
+      organisationDescription:form.get("organisationDescription") || "",
     };
     try{
       const response=await fetch("/api/auth/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
@@ -53,7 +58,38 @@ export default function RegisterPage(){
           <label className="text-xs text-zinc-300 sm:col-span-2">{accountType==="organisation"?"Representative's full name":"Full name"}<input name="displayName" required minLength={2} maxLength={80} autoComplete="name" placeholder="Your name" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none focus:border-emerald-400/50"/></label>
           <label className="text-xs text-zinc-300 sm:col-span-2">Email address<input name="email" required type="email" autoComplete="email" placeholder="you@example.com" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none focus:border-emerald-400/50"/></label>
           {accountType==="individual"?<>
-            <label className="text-xs text-zinc-300">School<input name="schoolName" required maxLength={120} placeholder="Your school" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none focus:border-emerald-400/50"/></label>
+            <label className="text-xs text-zinc-300">School
+              <input name="schoolName" list="ugandan-school-options" required minLength={2} maxLength={120} placeholder="Search or type your school" autoComplete="organization" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none focus:border-emerald-400/50"/>
+              <datalist id="ugandan-school-options">
+                <option value="St. Mary’s College Kisubi"/>
+                <option value="King’s College Budo"/>
+                <option value="Namilyango College"/>
+                <option value="Gayaza High School"/>
+                <option value="Mengo Senior School"/>
+                <option value="Ntare School"/>
+                <option value="Mbarara High School"/>
+                <option value="St. Henry’s College Kitovu"/>
+                <option value="Uganda Martyrs Secondary School Namugongo"/>
+                <option value="Makerere College School"/>
+                <option value="Kibuli Secondary School"/>
+                <option value="Old Kampala Secondary School"/>
+                <option value="Trinity College Nabbingo"/>
+                <option value="Mt. St. Mary’s College Namagunga"/>
+                <option value="Busoga College Mwiri"/>
+                <option value="Kiira College Butiki"/>
+                <option value="Wanyange Girls’ School"/>
+                <option value="Tororo Girls School"/>
+                <option value="Mengo Senior School"/>
+                <option value="Jinja Senior Secondary School"/>
+                <option value="Masaka Secondary School"/>
+                <option value="Soroti Secondary School"/>
+                <option value="Nkoma Secondary School"/>
+                <option value="Mbale High School"/>
+                <option value="Mbale Secondary School"/>
+                <option value="St. Juliana High School"/>
+              </datalist>
+              <span className="mt-1 block text-[10px] text-zinc-600">Choose a suggestion or type your school's full name if it is not listed.</span>
+            </label>
             <label className="text-xs text-zinc-300">Requested role<select name="requestedRole" className="mt-2 w-full rounded-xl border border-white/10 bg-[#151a16] px-4 py-3 text-sm outline-none"><option value="CLUB_MEMBER">Club member</option><option value="CLUB_PRESIDENT">Club president (verification required)</option><option value="CLUB_PATRON">Club patron / teacher (verification required)</option></select></label>
           </>:<>
             <label className="text-xs text-zinc-300 sm:col-span-2">Organisation name<input name="organisationName" required minLength={2} maxLength={160} placeholder="Registered organisation name" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none focus:border-emerald-400/50"/></label>
