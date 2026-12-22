@@ -26,7 +26,7 @@ export default function LoginPage(){
     <div className="pointer-events-none absolute -bottom-40 -right-20 h-[30rem] w-[30rem] rounded-full bg-teal-400/10 blur-[110px]"/>
     <div className="relative grid w-full max-w-6xl overflow-hidden rounded-[30px] border border-white/15 bg-[radial-gradient(ellipse_at_8%_0%,rgba(36,201,135,.14),transparent_52%),linear-gradient(145deg,rgba(16,37,27,.88),rgba(8,13,10,.93))] shadow-[0_35px_120px_rgba(0,0,0,.65),inset_0_1px_0_rgba(255,255,255,.12)] backdrop-blur-2xl md:min-h-[700px] md:grid-cols-[1.08fr_.92fr]">
       <section className="relative hidden min-h-[700px] overflow-hidden md:flex md:flex-col md:justify-between">
-        <img src="https://digitalpromise.org/wp-content/uploads/2025/11/Children-showcasing-their-bootcamp-innovations.jpg" alt="Ugandan students presenting projects at a STEM bootcamp" className="absolute inset-0 h-full w-full object-cover object-center"/>
+        <img src="https://asist.ac.ug/media/championship-2024/1.jpg" alt="Students showcasing a student-built robot at a school STEM competition" className="absolute inset-0 h-full w-full object-cover object-center"/>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,15,10,.58)_0%,rgba(4,15,10,.12)_35%,rgba(4,15,10,.9)_100%)]"/>
         <div className="absolute inset-0 bg-[linear-gradient(125deg,rgba(8,45,27,.52),transparent_52%,rgba(5,12,9,.18))]"/>
         <div className="absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-emerald-300/20 blur-[90px]"/>
