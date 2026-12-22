@@ -72,12 +72,20 @@ export async function POST(request: NextRequest) {
     const user = await prisma.user.create({
       data: {
         email, displayName: data.displayName, passwordHash,
-        role: "CLUB_MEMBER", requestedRole: data.requestedRole,
-        schoolName: data.schoolName, status: "PENDING",
+        role: data.requestedRole === "CLUB_PRESIDENT" ? "CLUB_MEMBER" : "CLUB_MEMBER",
+        requestedRole: data.requestedRole,
+        schoolName: data.schoolName,
+        status: data.requestedRole === "CLUB_PRESIDENT" ? "PENDING" : "ACTIVE",
       },
       select: { id: true },
     });
-    return NextResponse.json({ message: "Your account has been created. It is pending school and account verification; you can sign in now.", accountId: user.id, status: "PENDING" }, { status: 201 });
+    return NextResponse.json({
+      message: data.requestedRole === "CLUB_PRESIDENT"
+        ? "Your account has been created. Your Club President application is awaiting administration verification."
+        : "Your Club Nexus member account is active. You can sign in now.",
+      accountId: user.id,
+      status: data.requestedRole === "CLUB_PRESIDENT" ? "PENDING" : "ACTIVE",
+    }, { status: 201 });
   } catch (error) {
     console.error("Club Nexus registration operation failed.", error instanceof Error ? error.name : "UnknownError");
     return NextResponse.json({ error: "We could not complete registration. Please try again. If the problem continues, contact Club Nexus support." }, { status: 500 });
