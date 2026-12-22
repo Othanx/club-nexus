@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   },
   description: "Discover school clubs, connect student leaders and find inter-school events and opportunities across Uganda.",
   applicationName: "Club Nexus",
-  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }] },
+  icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }], shortcut: ["/favicon.svg"] },
   keywords: ["Club Nexus", "Uganda schools", "school clubs", "student collaboration", "inter-school events"],
   openGraph: {
     title: "Club Nexus",
