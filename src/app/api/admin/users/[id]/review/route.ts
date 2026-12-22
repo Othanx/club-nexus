@@ -16,10 +16,10 @@ export async function POST(request: NextRequest, context: { params: Promise<{ id
   if (!parsed.success) return NextResponse.json({ error: "Invalid review decision." }, { status: 400 });
   try {
     const target = await prisma.user.findUnique({ where: { id }, select: { id: true, status: true, displayName: true, role: true, requestedRole: true, organisationId: true } });
-    if (!target || target.status !== "PENDING" || target.organisationId) return NextResponse.json({ error: "This member is not awaiting individual account review." }, { status: 409 });
+    if (!target || target.status !== "PENDING" || target.organisationId || target.requestedRole !== "CLUB_PRESIDENT") return NextResponse.json({ error: "Only pending Club President applications can be reviewed here." }, { status: 409 });
     const status = parsed.data.decision === "APPROVE" ? "ACTIVE" : "SUSPENDED";
     await prisma.$transaction(async (tx) => {
-      await tx.user.update({ where: { id }, data: { status } });
+      await tx.user.update({ where: { id }, data: { status, role: parsed.data.decision === "APPROVE" ? "CLUB_PRESIDENT" : target.role } });
       await tx.auditLog.create({ data: { actorId: actor.id, action: `MEMBER_${parsed.data.decision}`, targetType: "User", targetId: id, metadata: { displayName: target.displayName, requestedRole: target.requestedRole } } });
     });
     return NextResponse.json({ message: status === "ACTIVE" ? "Member account approved. Claimed school leadership roles still require separate verification." : "Member application rejected." });
