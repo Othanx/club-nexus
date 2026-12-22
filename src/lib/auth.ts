@@ -11,8 +11,8 @@ function getSecret() {
   return new TextEncoder().encode(value);
 }
 
-export async function createSession(userId: string, status: string) {
-  return new SignJWT({ sub: userId, status })
+export async function createSession(userId: string, status: string, role: string) {
+  return new SignJWT({ sub: userId, status, role })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime(`${SESSION_SECONDS}s`)
