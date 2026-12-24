@@ -203,3 +203,19 @@ html.dark-theme .nx-theme-toggle:hover { background:#fff; }
 html.dark-theme .event-photo::after { background:linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.22)); }
 html.dark-theme .mobile-glass-nav { background:#172219 !important; border-color:#344535 !important; }
 html.dark-theme [role="dialog"] > div { background:#1a261c !important; color:#edf3e9; border-color:#344535 !important; }
+
+/* Sign-in page: explicitly override global palette utilities for readable text on the deep-green backdrop. */
+.login-page { color:#f5f8f1 !important; }
+.login-page .text-emerald-300,.login-page .text-emerald-200,.login-page .text-emerald-100 { color:#c7e8c1 !important; }
+.login-page .text-zinc-300,.login-page .text-zinc-400,.login-page .text-zinc-500 { color:#d0dbce !important; }
+.login-page .text-zinc-600 { color:#b2c0ae !important; }
+.login-page input { color:#f7faf4 !important; caret-color:#c7e8c1; }
+.login-page input::placeholder { color:#a8b5a4 !important; opacity:1; }
+.login-page label { color:#e0e9dc !important; }
+.login-page .glass-input { background:rgba(255,255,255,.075) !important; border-color:rgba(220,237,214,.24) !important; }
+.login-page .glass-input:focus-within { border-color:#a8d4a0 !important; box-shadow:0 0 0 3px rgba(168,212,160,.16) !important; }
+.login-page .glass-input svg { color:#c7e8c1 !important; }
+.login-page button.text-zinc-500 { color:#c5d2c1 !important; }
+.login-page .text-white\/75,.login-page .text-white\/80,.login-page .text-white\/85 { color:#f0f5ed !important; }
+.login-page .text-zinc-600 { color:#b2c0ae !important; }
+html.dark-theme .login-page { color:#f5f8f1 !important; }
