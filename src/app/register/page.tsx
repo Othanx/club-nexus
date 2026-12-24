@@ -34,8 +34,8 @@ export default function RegisterPage(){
       const response=await fetch("/api/auth/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
       const result=await response.json();
       if(!response.ok) throw new Error(result.error||"Registration failed.");
-      setMessage(result.message+" You can now sign in.");
-      setTimeout(()=>router.push("/login"),900);
+      if(accountType==="individual"){ router.push(result.next || "/"); router.refresh(); }
+      else { setMessage(result.message+" You can sign in after verification."); }
     }catch(error){setMessage(error instanceof Error?error.message:"Registration failed. Please try again.");}
     finally{setBusy(false);}
   }
