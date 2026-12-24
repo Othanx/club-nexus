@@ -151,3 +151,55 @@ html.dark-theme .glass-input { background:#18221a; border-color:#344435; }
 html.dark-theme input,html.dark-theme select,html.dark-theme textarea { color:#edf2e9; }
 html.dark-theme input::placeholder,html.dark-theme textarea::placeholder { color:#899687; }
 html.dark-theme .event-photo::after { background:linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.24)); }
+
+
+/* Readability corrections for the sage light theme. */
+.text-zinc-500,.text-zinc-600 { color:#5c695d !important; }
+.text-zinc-400 { color:#526153 !important; }
+.text-zinc-300 { color:#405142 !important; }
+.text-emerald-500,.text-emerald-600 { color:#31583d !important; }
+.text-emerald-300,.text-emerald-400 { color:#31583d !important; }
+.text-emerald-200 { color:#3d6845 !important; }
+.bg-emerald-500 { background-color:#31583d !important; color:#ffffff !important; }
+.bg-emerald-500.text-black,.bg-emerald-500 .text-black { color:#ffffff !important; }
+.nx-theme-toggle { background:#31583d; border-color:#52785a; color:#fff; box-shadow:0 8px 24px rgba(26,52,32,.22); }
+.nx-theme-toggle:hover { background:#254630; }
+
+/* The white logo artwork needs a dark, stable backing in both appearances. */
+main > aside .mb-10 > div:first-child,
+main > aside .mb-10 > span:first-child { flex-shrink:0; }
+main > aside .mb-10 img[src*="club-nexus-logo"] { display:block; opacity:1; filter:none; }
+main > aside .mb-10 > div:first-child { background:#31583d; border-radius:13px; padding:7px; }
+main > aside .mb-10 > span:first-child { background:#31583d; border-radius:10px; }
+
+/* Platform-wide dark theme: applies to every route, not just dashboard cards. */
+html.dark-theme { color-scheme:dark; background:#101710; }
+html.dark-theme body { color:#edf3e9 !important; background:radial-gradient(ellipse at 10% 0%,rgba(71,111,72,.2),transparent 34rem),linear-gradient(135deg,#111a13,#0d140f 60%,#151e16) !important; }
+html.dark-theme main,html.dark-theme section,html.dark-theme article,html.dark-theme form { color:#edf3e9; }
+html.dark-theme [class*="bg-white"],html.dark-theme [class*="bg-gray-50"],html.dark-theme [class*="bg-slate-50"],html.dark-theme [class*="bg-zinc-50"],html.dark-theme [class*="bg-neutral-50"] { background-color:#1b271d !important; }
+html.dark-theme [class*="bg-[#"],html.dark-theme [class*="bg-black/"] { background-color:#172219 !important; }
+html.dark-theme [class*="border-white"],html.dark-theme [class*="border-gray-"],html.dark-theme [class*="border-zinc-"],html.dark-theme [class*="border-slate-"] { border-color:#344535 !important; }
+html.dark-theme .text-black,html.dark-theme .text-gray-900,html.dark-theme .text-zinc-900,html.dark-theme .text-slate-900,html.dark-theme .text-neutral-900 { color:#f1f5ed !important; }
+html.dark-theme .text-gray-800,html.dark-theme .text-zinc-800,html.dark-theme .text-slate-800,html.dark-theme .text-neutral-800 { color:#e3ecdf !important; }
+html.dark-theme .text-gray-700,html.dark-theme .text-zinc-700,html.dark-theme .text-slate-700,html.dark-theme .text-neutral-700 { color:#d1ddce !important; }
+html.dark-theme .text-gray-600,html.dark-theme .text-zinc-600,html.dark-theme .text-slate-600,html.dark-theme .text-neutral-600 { color:#bdcbb9 !important; }
+html.dark-theme .text-gray-500,html.dark-theme .text-zinc-500,html.dark-theme .text-slate-500,html.dark-theme .text-neutral-500 { color:#a8b8a4 !important; }
+html.dark-theme .text-gray-400,html.dark-theme .text-zinc-400,html.dark-theme .text-slate-400,html.dark-theme .text-neutral-400 { color:#c0cdbb !important; }
+html.dark-theme .text-emerald-500,html.dark-theme .text-emerald-600 { color:#a9d7a5 !important; }
+html.dark-theme .text-emerald-300,html.dark-theme .text-emerald-400,html.dark-theme .text-emerald-200 { color:#b8dfb2 !important; }
+html.dark-theme .bg-emerald-500 { background-color:#3d7048 !important; color:#fff !important; }
+html.dark-theme .bg-emerald-500\/10,html.dark-theme .bg-emerald-500\/15 { background-color:#263b2a !important; }
+html.dark-theme input,html.dark-theme select,html.dark-theme textarea { color:#f0f4ed !important; background-color:#1a261c; border-color:#3a4b3b; }
+html.dark-theme input::placeholder,html.dark-theme textarea::placeholder { color:#9cac98 !important; opacity:1; }
+html.dark-theme label { color:#d7e2d3; }
+html.dark-theme a { color:inherit; }
+html.dark-theme a:hover { color:#c5e5bf; }
+html.dark-theme header,html.dark-theme nav { border-color:#344535; }
+html.dark-theme .glass-panel,html.dark-theme .nexus-surface { background:#1a261c !important; border-color:#344535 !important; }
+html.dark-theme .glass-soft { background:#202e22 !important; border-color:#394c3a !important; }
+html.dark-theme .glass-input { background:#1a261c !important; border-color:#394c3a !important; }
+html.dark-theme .nx-theme-toggle { background:#e8efe3; color:#27442d; border-color:#d4e0ce; }
+html.dark-theme .nx-theme-toggle:hover { background:#fff; }
+html.dark-theme .event-photo::after { background:linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.22)); }
+html.dark-theme .mobile-glass-nav { background:#172219 !important; border-color:#344535 !important; }
+html.dark-theme [role="dialog"] > div { background:#1a261c !important; color:#edf3e9; border-color:#344535 !important; }
