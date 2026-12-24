@@ -21,7 +21,7 @@ export default function LoginPage(){
     }catch(error){setMessage(error instanceof Error?error.message:"Sign-in failed. Please try again.");}
     finally{setBusy(false);}
   }
-  return <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_12%_5%,rgba(8,119,71,.42),transparent_42%),radial-gradient(ellipse_at_88%_78%,rgba(36,201,135,.17),transparent_40%),linear-gradient(132deg,#070a08_0%,#0b130e_36%,#10251b_72%,#080b0a_100%)] px-3 py-5 text-white sm:px-5 sm:py-10">
+  return <main className="login-page relative flex min-h-screen items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_12%_5%,rgba(8,119,71,.42),transparent_42%),radial-gradient(ellipse_at_88%_78%,rgba(36,201,135,.17),transparent_40%),linear-gradient(132deg,#070a08_0%,#0b130e_36%,#10251b_72%,#080b0a_100%)] px-3 py-5 text-white sm:px-5 sm:py-10">
     <div className="pointer-events-none absolute -left-32 -top-24 h-[32rem] w-[32rem] rounded-full bg-emerald-500/15 blur-[110px]"/>
     <div className="pointer-events-none absolute -bottom-40 -right-20 h-[30rem] w-[30rem] rounded-full bg-teal-400/10 blur-[110px]"/>
     <div className="relative grid w-full max-w-6xl overflow-hidden rounded-[30px] border border-white/15 bg-[radial-gradient(ellipse_at_8%_0%,rgba(36,201,135,.14),transparent_52%),linear-gradient(145deg,rgba(16,37,27,.88),rgba(8,13,10,.93))] shadow-[0_35px_120px_rgba(0,0,0,.65),inset_0_1px_0_rgba(255,255,255,.12)] backdrop-blur-2xl md:min-h-[700px] md:grid-cols-[1.08fr_.92fr]">
@@ -32,7 +32,7 @@ export default function LoginPage(){
         <div className="absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-emerald-300/20 blur-[90px]"/>
         <div className="relative z-10 flex items-center justify-between p-9">
           <Link href="/" className="flex items-center gap-3 rounded-2xl border border-white/20 bg-black/20 px-4 py-2.5 shadow-xl backdrop-blur-xl">
-            <img src="/club-nexus-logo.svg" alt="Club Nexus" className="h-12 w-16 object-contain"/>
+            <span className="grid h-12 w-16 place-items-center rounded-lg bg-[#31583d] p-1.5"><img src="/club-nexus-logo.svg" alt="Club Nexus" className="h-10 w-full object-contain"/></span>
             <span className="text-[10px] font-medium uppercase tracking-[.25em] text-white/75">Club Nexus</span>
           </Link>
           <span className="rounded-full border border-white/20 bg-black/20 px-3 py-1.5 text-[10px] uppercase tracking-[.18em] text-white/80 backdrop-blur-xl">Uganda · Connected</span>
@@ -48,7 +48,7 @@ export default function LoginPage(){
         <div className="absolute right-0 top-0 h-64 w-64 rounded-full bg-emerald-400/[.08] blur-[80px]"/>
         <div className="relative z-10">
           <Link href="/" className="mb-8 inline-flex items-center gap-2 text-xs text-zinc-400 transition hover:text-white"><ArrowLeft size={14}/> Back to Club Nexus</Link>
-          <div className="mb-8 flex items-center gap-3 md:hidden"><img src="/club-nexus-logo.svg" alt="Club Nexus" className="h-14 w-20 object-contain"/><span className="text-[10px] uppercase tracking-[.24em] text-zinc-500">The school club network</span></div>
+          <div className="mb-8 flex items-center gap-3 md:hidden"><span className="grid h-14 w-20 place-items-center rounded-xl bg-[#31583d] p-2"><img src="/club-nexus-logo.svg" alt="Club Nexus" className="h-11 w-full object-contain"/></span><span className="text-[10px] uppercase tracking-[.24em] text-zinc-500">The school club network</span></div>
           <div className="text-[10px] font-semibold uppercase tracking-[.24em] text-emerald-300">Welcome back</div>
           <h2 className="mt-3 text-4xl font-semibold tracking-[-.04em]">Sign in<span className="text-emerald-300">.</span></h2>
           <p className="mt-3 max-w-sm text-sm leading-6 text-zinc-400">Your school club community is one sign-in away.</p>
