@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { hash } from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { createSession, setSessionCookie } from "@/lib/auth";
 
 export const runtime = "nodejs";
 
@@ -79,7 +80,10 @@ export async function POST(request: NextRequest) {
       },
       select: { id: true },
     });
+    const session = await createSession(user.id, data.requestedRole === "CLUB_PRESIDENT" ? "PENDING" : "ACTIVE", "CLUB_MEMBER");
+    await setSessionCookie(session);
     return NextResponse.json({
+      next: "/",
       message: data.requestedRole === "CLUB_PRESIDENT"
         ? "Your account has been created. Your Club President application is awaiting administration verification."
         : "Your Club Nexus member account is active. You can sign in now.",
