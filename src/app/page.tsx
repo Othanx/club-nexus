@@ -6,7 +6,7 @@ import {
   Activity, ArrowUpRight, Bell, CalendarDays, Check, ChevronDown, Compass,
   FolderKanban, Handshake, LayoutDashboard, MapPin, Menu, MessageCircle,
   Search, Settings, ShieldCheck, SlidersHorizontal, Users, UsersRound,
-  Building2, GraduationCap, X, Moon, Sun
+  Building2, GraduationCap, X, 
 } from "lucide-react";
 
 type Club = { id: number; name: string; school: string; district: string; category: string; initials: string; accent: string; description: string };
@@ -37,9 +37,6 @@ export default function Home() {
   const [mobileNav, setMobileNav] = useState(false);
   const [showEventForm, setShowEventForm] = useState(false);
   const [notice, setNotice] = useState("");
-  const [darkMode, setDarkMode] = useState(false);
-  useEffect(() => { const saved = window.localStorage.getItem("club-nexus-theme"); const enabled = saved === "dark"; setDarkMode(enabled); document.documentElement.classList.toggle("dark-theme", enabled); }, []);
-  function toggleTheme() { const next = !darkMode; setDarkMode(next); document.documentElement.classList.toggle("dark-theme", next); window.localStorage.setItem("club-nexus-theme", next ? "dark" : "light"); }
 
   const visibleClubs = useMemo(() => clubs.filter((club) => {
     const matchesCategory = category === "All" || club.category === category;
@@ -65,7 +62,7 @@ export default function Home() {
     <main className="min-h-screen md:flex">
       <aside className={`${mobileNav ? "mobile-glass-nav fixed inset-y-0 left-0 z-30 flex w-72" : "hidden"} w-64 shrink-0 border-r border-emerald-200/10 bg-gradient-to-b from-[#10251b]/70 via-[#0b120e]/90 to-[#080b0a]/95 p-5 md:sticky md:top-0 md:flex md:h-screen md:flex-col`}>
         <div className="mb-10 flex items-center gap-3">
-          <img src="/club-nexus-logo.svg" alt="Club Nexus" className="h-12 w-[68px] object-contain" />
+          <div className="grid h-12 w-[76px] shrink-0 place-items-center rounded-xl bg-[#31583d] p-2 shadow-sm"><img src="/club-nexus-logo.svg" alt="Club Nexus" className="h-10 w-full object-contain" /></div>
           <div><div className="font-bold tracking-wide">CLUB NEXUS</div><div className="text-xs text-zinc-500">The school club network</div></div>
           <button className="ml-auto text-zinc-500 md:hidden" onClick={() => setMobileNav(false)} aria-label="Close menu"><X size={18}/></button>
         </div>
@@ -85,9 +82,9 @@ export default function Home() {
 
       <section className="min-w-0 flex-1">
         <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[linear-gradient(110deg,rgba(8,11,10,.94),rgba(16,37,27,.82),rgba(8,11,10,.90))] px-3 py-3 backdrop-blur-2xl sm:px-4 md:flex-nowrap md:px-9 md:py-4">
-          <div className="flex items-center gap-2 md:hidden"><button onClick={() => setMobileNav(true)} aria-label="Open menu" className="text-zinc-300"><Menu size={20}/></button><img src="/club-nexus-logo.svg" alt="Club Nexus" className="h-10 w-12 object-contain" /><b>CLUB NEXUS</b></div>
+          <div className="flex items-center gap-2 md:hidden"><button onClick={() => setMobileNav(true)} aria-label="Open menu" className="text-zinc-300"><Menu size={20}/></button><span className="grid h-10 w-12 place-items-center rounded-lg bg-[#31583d] p-1"><img src="/club-nexus-logo.svg" alt="Club Nexus" className="h-8 w-full object-contain" /></span><b>CLUB NEXUS</b></div>
           <label className="order-3 flex w-full min-w-0 items-center gap-3 rounded-xl border border-white/10 bg-white/[.055] px-3 py-3 backdrop-blur-xl sm:order-none sm:flex-1 sm:px-4 md:max-w-xl"><Search size={17} className="shrink-0 text-zinc-500"/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search clubs, schools, events and districts..." className="w-full bg-transparent text-sm text-white outline-none placeholder:text-zinc-600"/></label>
-          <div className="flex shrink-0 items-center gap-2"><button onClick={toggleTheme} aria-label={darkMode ? "Switch to light theme" : "Switch to dark theme"} title={darkMode ? "Light theme" : "Dark theme"} className="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-zinc-400 hover:bg-white/10">{darkMode ? <Sun size={17}/> : <Moon size={17}/>}</button><Link href="/login" className="hidden rounded-lg border border-white/10 px-3 py-2 text-xs text-zinc-300 hover:bg-white/5 sm:inline-flex">Sign in</Link><Link href="/register" className="hidden rounded-lg bg-emerald-500 px-3 py-2 text-xs font-semibold text-black hover:bg-emerald-400 sm:inline-flex">Join Nexus</Link><button aria-label="Notifications" onClick={() => setNotice("Notifications will appear here when you sign in.")} className="text-zinc-400 hover:text-white"><Bell size={19}/></button><div className="grid h-9 w-9 place-items-center rounded-full border border-emerald-400/30 bg-emerald-500/10 text-xs font-bold text-emerald-300">CN</div></div>
+          <div className="flex shrink-0 items-center gap-2"><Link href="/login" className="hidden rounded-lg border border-white/10 px-3 py-2 text-xs text-zinc-300 hover:bg-white/5 sm:inline-flex">Sign in</Link><Link href="/register" className="hidden rounded-lg bg-emerald-500 px-3 py-2 text-xs font-semibold text-black hover:bg-emerald-400 sm:inline-flex">Join Nexus</Link><button aria-label="Notifications" onClick={() => setNotice("Notifications will appear here when you sign in.")} className="text-zinc-400 hover:text-white"><Bell size={19}/></button><div className="grid h-9 w-9 place-items-center rounded-full border border-emerald-400/30 bg-emerald-500/10 text-xs font-bold text-emerald-300">CN</div></div>
         </header>
 
         <div className="mx-auto max-w-7xl px-3 py-5 sm:px-4 md:px-9 md:py-8">
@@ -138,7 +135,10 @@ export default function Home() {
                 {title:"Prestige Cup Rapid 2026",host:"Uganda Chess Federation event calendar",date:"28 Nov 2026",place:"Emmanuel College, Kazo",image:"https://newvision-media.s3.amazonaws.com/cms/dcd0e250-b7ca-4f2a-9fc1-a045176840e9.jpg",credit:"Archive photo: New Vision · Wampewo Open",url:"https://ucf.ug/events/"},
                 {title:"TIPAC Children's Theatre Festival 2025",host:"TIPAC",date:"26 Apr 2025",place:"Uganda National Cultural Centre",image:"https://www.tipac.co.ug/gallery/20250426_104341.jpg",credit:"Photo: TIPAC · 2025 festival archive",url:"https://www.tipac.co.ug/apply"},
                 {title:"Uganda National Schools Chess Championship",host:"Uganda Chess Federation",date:"May 2025",place:"Uganda",image:"https://ugandachessfederation.com/wp-content/uploads/2025/05/WhatsApp-Image-2025-05-05-at-20.06.15_8e9ed734-1024x682.jpg",credit:"Photo: Uganda Chess Federation · 2025 archive",url:"https://ucf.ug/events/"},
-                {title:"Student innovation showcase",host:"Ugandan STEM community",date:"Archive feature",place:"Uganda",image:"https://digitalpromise.org/wp-content/uploads/2025/11/Children-showcasing-their-bootcamp-innovations.jpg",credit:"Archive image: Digital Promise",url:"https://digitalpromise.org/"}
+                {title:"Student innovation showcase",host:"Ugandan STEM community",date:"Archive feature",place:"Uganda",image:"https://digitalpromise.org/wp-content/uploads/2025/11/Children-showcasing-their-bootcamp-innovations.jpg",credit:"Archive image: Digital Promise",url:"https://digitalpromise.org/"},{title:"Father Grimes National Schools Chess Championship 2026",host:"Uganda Chess Federation",date:"5–7 May 2026",place:"Ntare School, Mbarara",image:"https://ugandachessfederation.com/wp-content/uploads/2025/05/WhatsApp-Image-2025-05-05-at-20.06.15_8e9ed734-1024x682.jpg",credit:"Photo: Uganda Chess Federation · championship archive",url:"https://ucf.ug/blog/eastern-uganda-region-chess-championship-2026-ends-in-style-as-im-emojong-and-wcm-asaba-crowned-champions/"},
+                {title:"Robotics for Good Youth Challenge",host:"Creative Child Foundation / ITU",date:"2025–2026 archive",place:"Uganda",image:"https://asist.ac.ug/media/ai-for-good/2.jpg",credit:"Archive image: ASIST",url:"https://creativechildf.org/media/"},
+                {title:"Uganda schools chess and club activities",host:"Uganda Chess Federation",date:"2026 archive",place:"Eastern Uganda",image:"https://ugandachessfederation.com/wp-content/uploads/2025/05/WhatsApp-Image-2025-05-08-at-01.49.13_bad1cb7a-1024x682.jpg",credit:"Photo: Uganda Chess Federation",url:"https://ucf.ug/blog/dove-junior-chess-championship-2026/"},
+                {title:"Student innovation and robotics workshop",host:"National ICT Innovation Hub",date:"2025 archive",place:"Uganda",image:"https://digitalpromise.org/wp-content/uploads/2025/11/Children-showcasing-their-bootcamp-innovations.jpg",credit:"Archive photo: Digital Promise",url:"https://innovationhub.ug/"}
               ].map((item) => <article key={item.title} className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[.04] transition hover:-translate-y-1 hover:shadow-xl">
                 <a href={item.url} target="_blank" rel="noreferrer" className="block"><div className="event-photo relative h-48 overflow-hidden bg-emerald-900/10"><img src={item.image} alt={item.title} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"/><span className="absolute left-3 top-3 rounded-full bg-black/65 px-3 py-1 text-[10px] font-semibold text-white backdrop-blur">PAST EVENT</span></div><div className="p-4"><div className="text-[10px] font-semibold uppercase tracking-wider text-emerald-500">{item.host}</div><h3 className="mt-2 font-semibold leading-snug">{item.title}</h3><p className="mt-2 text-xs text-zinc-500">{item.date} · {item.place}</p><p className="mt-3 text-[10px] text-zinc-500">{item.credit}</p><div className="mt-4 flex items-center gap-2 text-xs font-semibold text-emerald-600">View event source <ArrowUpRight size={14}/></div></div></a>
               </article>)}
