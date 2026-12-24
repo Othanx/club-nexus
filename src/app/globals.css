@@ -120,3 +120,34 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; }
 }
+
+
+/* Optional dark appearance. The dashboard toggle stores the choice across routes. */
+html.dark-theme { color-scheme:dark; --nx-bg:#101610; --nx-paper:#18221a; --nx-paper-soft:#202b21; --nx-ink:#edf2e9; --nx-muted:#a3b09f; --nx-line:#2d3b2e; --nx-shadow:0 16px 38px rgba(0,0,0,.24); background:#101610; }
+html.dark-theme body { color:var(--nx-ink); background:radial-gradient(ellipse at 12% 0%,rgba(68,105,67,.18),transparent 32rem),linear-gradient(135deg,#111912,#0c120e 58%,#151d15); }
+html.dark-theme main > aside { background:linear-gradient(180deg,#17221a,#111a13) !important; border-color:#2d3b2e !important; box-shadow:8px 0 30px rgba(0,0,0,.16); }
+html.dark-theme main > aside nav a,html.dark-theme main > aside nav button { color:#b5c0b1 !important; }
+html.dark-theme main > aside nav a:hover,html.dark-theme main > aside nav button:hover { background:#253327 !important; color:#f4f7ef !important; }
+html.dark-theme main > aside nav a.bg-emerald-500\/15,html.dark-theme main > aside nav button.bg-emerald-500\/15 { color:#cce4c7 !important; background:#263b29 !important; }
+html.dark-theme main > aside .mt-auto { background:#202e22 !important; border-color:#344635 !important; }
+html.dark-theme section > header.sticky { background:rgba(19,29,21,.88) !important; border-color:#2d3b2e !important; }
+html.dark-theme section > header label { background:#202b21 !important; border-color:#344435 !important; }
+html.dark-theme section > header input { color:#edf2e9 !important; }
+html.dark-theme section > header input::placeholder { color:#859384 !important; }
+html.dark-theme section > header a[href="/login"] { color:#d0dacb !important; border-color:#405142 !important; }
+html.dark-theme .text-zinc-300,html.dark-theme .text-zinc-400 { color:#c0cbbd !important; }
+html.dark-theme .text-zinc-500,html.dark-theme .text-zinc-600 { color:#9aa896 !important; }
+html.dark-theme .text-zinc-700 { color:#b3c0b0 !important; }
+html.dark-theme .text-emerald-300,html.dark-theme .text-emerald-400 { color:#a9d4a2 !important; }
+html.dark-theme .border-white\/10,html.dark-theme .border-white\/\[\.06\],html.dark-theme .border-white\/\[\.035\] { border-color:#344235 !important; }
+html.dark-theme .bg-white\/\[\.03\],html.dark-theme .bg-white\/\[\.04\],html.dark-theme .bg-white\/\[\.045\],html.dark-theme .bg-white\/\[\.055\] { background-color:rgba(255,255,255,.045) !important; }
+html.dark-theme .bg-emerald-500\/15,html.dark-theme .bg-emerald-500\/10 { background-color:#263b29 !important; }
+html.dark-theme .bg-\\[\\#101713\\] { background-color:#18221a !important; }
+html.dark-theme .bg-black\/20 { background-color:rgba(0,0,0,.24) !important; }
+html.dark-theme .mobile-glass-nav { background:#17221a !important; border-color:#2d3b2e !important; }
+html.dark-theme .glass-panel,html.dark-theme .nexus-surface { background:#18221a; border-color:#2d3b2e; box-shadow:var(--nx-shadow); }
+html.dark-theme .glass-soft { background:#202b21; border-color:#344435; }
+html.dark-theme .glass-input { background:#18221a; border-color:#344435; }
+html.dark-theme input,html.dark-theme select,html.dark-theme textarea { color:#edf2e9; }
+html.dark-theme input::placeholder,html.dark-theme textarea::placeholder { color:#899687; }
+html.dark-theme .event-photo::after { background:linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.24)); }
