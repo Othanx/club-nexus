@@ -1,9 +1,6 @@
 CREATE TYPE "ClubPostScope" AS ENUM ('LOCAL', 'NETWORK');
 CREATE TYPE "ExecutiveStatus" AS ENUM ('PENDING', 'VERIFIED', 'REJECTED');
 
-ALTER TABLE "User"
-  ADD COLUMN IF NOT EXISTS "clubPosts" TEXT[];
-
 CREATE TABLE "ClubCommunityMembership" (
   "id" TEXT NOT NULL,
   "userId" TEXT NOT NULL,
