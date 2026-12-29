@@ -46,6 +46,17 @@ enum VenueRequestStatus {
   CANCELLED
 }
 
+enum ClubPostScope {
+  LOCAL
+  NETWORK
+}
+
+enum ExecutiveStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
 enum EventStatus {
   DRAFT
   SUBMITTED
@@ -74,6 +85,12 @@ model User {
   appointments          AdminAppointment[]
   auditEntries          AuditLog[]
   venueRequests         VenueRequest[]
+  memberships           Membership[]
+  communityMemberships  ClubCommunityMembership[]
+  clubPosts             ClubPost[]
+  executiveRoles        ClubExecutive[] @relation("ExecutiveUser")
+  verifiedExecutives    ClubExecutive[] @relation("ExecutiveVerifier")
+  executiveMessages     ExecutiveMessage[]
 }
 
 model School {
@@ -95,6 +112,10 @@ model Club {
   school      School       @relation(fields: [schoolId], references: [id])
   createdAt   DateTime     @default(now())
   memberships Membership[]
+  communityMembers ClubCommunityMembership[]
+  posts ClubPost[]
+  executives ClubExecutive[]
+  executiveMessages ExecutiveMessage[]
 }
 
 model Membership {
@@ -105,7 +126,59 @@ model Membership {
   active    Boolean  @default(true)
   createdAt DateTime @default(now())
   club      Club     @relation(fields: [clubId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
   @@unique([userId, clubId])
+}
+
+model ClubCommunityMembership {
+  id        String   @id @default(cuid())
+  userId    String
+  clubId    String
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  club      Club     @relation(fields: [clubId], references: [id])
+  @@unique([userId, clubId])
+}
+
+model ClubExecutive {
+  id                String          @id @default(cuid())
+  userId            String
+  clubId            String
+  title             String
+  status            ExecutiveStatus @default(PENDING)
+  verifiedAt        DateTime?
+  verifiedByUserId  String?
+  createdAt         DateTime        @default(now())
+  user              User            @relation("ExecutiveUser", fields: [userId], references: [id])
+  club              Club            @relation(fields: [clubId], references: [id])
+  verifiedBy        User?           @relation("ExecutiveVerifier", fields: [verifiedByUserId], references: [id])
+  @@unique([userId, clubId])
+}
+
+model ClubPost {
+  id        String        @id @default(cuid())
+  clubId    String
+  authorId  String
+  scope     ClubPostScope @default(NETWORK)
+  title     String
+  body      String
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  club      Club          @relation(fields: [clubId], references: [id])
+  author    User          @relation(fields: [authorId], references: [id])
+  @@index([clubId, scope, createdAt])
+}
+
+model ExecutiveMessage {
+  id        String   @id @default(cuid())
+  clubId    String
+  senderId  String
+  body      String
+  createdAt DateTime @default(now())
+  club      Club     @relation(fields: [clubId], references: [id])
+  sender    User     @relation(fields: [senderId], references: [id])
+  @@index([clubId, createdAt])
 }
 
 model Organisation {
